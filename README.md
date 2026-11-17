@@ -51,9 +51,18 @@ A terminal at least 100 characters wide and 30 lines high shows the whole game.
 | n | New game |
 | q | Quit |
 
-The rules are Scandinavian Yatzy: 15 categories, a bonus of 50 for 63 or more in the upper section, a small straight
-(1–5) gives 15 and a large straight (2–6) 20, a full house is three of one face and two of another, and Yatzy, five
-of a kind, gives 50. The *Possible* column shows what the dice would give in each open category.
+The rules are Scandinavian Yatzy, with 15 categories:
+
+- **Ones to Sixes**, the upper section: the sum of the dice with that face. 63 or more in the upper section gives a
+  bonus of 50.
+- **One pair**: the sum of the two dice of the highest pair. **Two pairs**: two pairs of different faces, the sum of
+  the four dice. **Three of a kind** and **Four of a kind**: the sum of the three or four dice of the same face.
+- **Small straight**, 1-2-3-4-5, gives 15, and **Large straight**, 2-3-4-5-6, gives 20.
+- **Full house**: three of one face and two of another, the sum of all five dice.
+- **Chance**: the sum of all five dice. **Yatzy**: five of a kind gives 50.
+
+A combination that does not fit gives 0. Three of a kind and a pair (6-6-6-2-2) fit Two pairs, Three of a kind and
+Full house. The *Possible* column shows what the dice would give in each open category.
 
 ## The tools
 
@@ -115,7 +124,8 @@ The docstrings in `helper.py` say more.
 Each roll takes one value from the list of dice for each die that is not held: five for the first roll of a round,
 three when two dice are held. If the list runs out, the test fails with *the test gave too few dice*.
 
-The helper knows the game only by what a player sees: the names of the rows, and the ids of a few widgets
+The helper knows the game only by what a player sees: the names of the rows (the scorecard's row keys) and its
+column keys `score` and `possible`, and the ids of a few widgets
 (`#scorecard`, `#die0` to `#die4`, `#info`, `#status`, and the end screen `#end` with `#final`, `#details` and
 `#verdict`). Keep those when you change the code, and
 the tests that use the helper keep working through every refactoring.

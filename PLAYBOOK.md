@@ -16,7 +16,8 @@ is optional.
 
 You have the tools for every phase from the exercises: characterisation tests and seams from 06, refactoring in
 small steps from 07, measuring from 08. The group's git history shows how you worked, so commit small and often, with
-messages that say what changed and why, and run `uv run poe check` before each commit.
+messages that say what changed and why, and run `uv run poe check` before each commit. Read its result: in a chain
+like `uv run poe check | tail && git commit`, the commit runs even when the check fails.
 
 ## 1. Explore and measure
 
@@ -112,14 +113,20 @@ Talk to each other when a boundary has to change: it is the others' code that ca
 - Test each category on its own, without the user interface: `pytest.mark.parametrize` gives a table of dice and
   points, one row per case. Think of the edge cases: two pairs of the same face, five of a kind, a straight with a
   duplicate.
-- Fix each bug as a change of its own: a test that shows it, red, then the fix, green. Then the characterisation test
-  that pinned the bug changes with it.
+- Fix each bug as a change of its own: a test that shows it, red, then the fix, green. To commit the red test while
+  `check` stays green, mark it `@pytest.mark.xfail(strict=True, reason="bug: ...")`: pytest expects it to fail, and
+  fails if it passes. The fix removes the mark, in the next commit.
+- The characterisation tests that pinned the bug change with the fix. A fix can move more than one test: a whole game
+  sums every category, so its total and the verdict change too. Read each test that turns red, and make sure it is the
+  fix that moved it, before you change the expected value.
 - The smells: duplicated code, magic numbers, a long chain of `if`. What is the structure behind the rules?
 
 **`game`.** The state and the dice.
 
 - The dice come from `random`: give the game its random generator from outside, as in 06, so that a test decides the
-  dice. If it takes the `random` module by default, the helper's dice keep working.
+  dice. Let it take the `random` module itself by default (not a `random.Random()`): the helper replaces
+  `random.randint` in that module, so its dice keep working.
+- A test of the sums and the bonus does not need to play 15 rounds: let a test start a game from a given scorecard.
 - Test the rules of a round without Textual: three rolls, held dice stay, a category is used once, the game ends
   after 15 rounds, the sums and the bonus.
 - Which data belongs to the game, and which methods change it? How does the user interface learn that a move is not
@@ -131,7 +138,10 @@ Talk to each other when a boundary has to change: it is the others' code that ca
   candidate to move; the layout (which row is which category, colours, texts on the screen) belongs here.
 - The characterisation tests through `helper.py` are its tests. Keep them green, and add what the new code needs.
 - The look is fine: keep it. Small widgets of your own (a die, the end screen) can make the code easier to read.
-- Check the `# noqa` comments: each one turns off a rule of the linter. Is there a reason left for it?
+- Check the `# noqa` comments: each one turns off a rule of the linter. Remove the reason, for example by splitting
+  a long method, and then the comment; removing only the comment makes `check` fail.
+- Constants the user interface shows (15 rounds, 3 rolls, the bonus limit 63) belong to the rules: agree with the
+  others where they live, and import them, rather than writing them again.
 
 ## 5. A new feature with TDD
 
@@ -161,7 +171,8 @@ git push origin after
 ```
 
 Then write `REPORT.md` together, from your notes, the measurements and the history. It is 1–2 pages, and it is what
-you present at the seminar.
+you present at the seminar. Read it through as a whole: the notes from phase 1 describe the code before, and each of
+you checks that what is written about your part is still true.
 
 ## 7. Optional: improve the metrics
 
