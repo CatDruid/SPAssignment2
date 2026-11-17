@@ -1,0 +1,110 @@
+# Yatzy
+
+Yatzy in the terminal, for one player, built with [Textual](https://textual.textualize.io/). It is the code base
+for Assignment 2 in DA214A Methods for Sustainable Programming at Kristianstad University (HKR).
+
+The game looks good and plays well. The code behind it does not: it was written in a hurry, it has no tests worth the
+name, and it has bugs. Your group puts it under test, takes it apart, improves it and measures what changed. How,
+step by step, is in [`PLAYBOOK.md`](PLAYBOOK.md). What you found and did goes in [`REPORT.md`](REPORT.md).
+
+This file stays as it is: it tells you how to run the code and the tools.
+
+## Get the code
+
+One member of the group clones this repo and makes it the group's own, with a new remote on GitLab, GitHub or
+another git host. Create an **empty** project there (no README), then:
+
+```bash
+git clone https://gitlab.com/mikael-roos/clean-code/yatzy.git yatzy
+cd yatzy
+git remote rename origin upstream
+git remote add origin <the url of your group's empty project>
+git push -u origin main
+```
+
+Give the other members write access to the project. They clone the group's repo, not this one:
+
+```bash
+git clone <the url of your group's project> yatzy
+```
+
+The group's repo must be readable by the teacher and by the other groups at the seminar: make it public, or give
+them access.
+
+## Install and play
+
+You need [uv](https://docs.astral.sh/uv/), as in the exercises. In the root of the repo:
+
+```bash
+uv sync
+uv run poe play
+```
+
+A terminal at least 100 characters wide and 30 lines high shows the whole game.
+
+| Key | What it does |
+|---|---|
+| space | Roll the dice that are not held (three rolls per round) |
+| 1–5 | Hold or release a die, numbered from the left |
+| ↑ ↓ | Move in the scorecard |
+| enter | Score the dice in the category under the cursor |
+| n | New game |
+| q | Quit |
+
+The rules are Scandinavian Yatzy: 15 categories, a bonus of 50 for 63 or more in the upper section, a small straight
+(1–5) gives 15 and a large straight (2–6) 20, a full house is three of one face and two of another, and Yatzy, five
+of a kind, gives 50. The *Possible* column shows what the dice would give in each open category.
+
+## The tools
+
+Everything runs through `uv run poe`, which lists the tasks when you run it without a name:
+
+| Command | What it does |
+|---|---|
+| `uv run poe play` | Play the game |
+| `uv run poe test` | Run the tests |
+| `uv run poe coverage` | Run the tests and show the coverage, line by line |
+| `uv run poe lint` | Find errors and code smells with ruff |
+| `uv run poe format` | Format all the code with ruff |
+| `uv run poe fix` | Fix what ruff can, then format |
+| `uv run poe check` | Lint, format check and tests: run it before each commit |
+| `uv run poe metrics` | Measure the code: complexity (radon, complexipy), maintainability and size |
+
+The settings of every tool are in `pyproject.toml`. Ruff allows lines of 100 characters and a cyclomatic complexity
+of 10 per function.
+
+## What is where
+
+| Path | What |
+|---|---|
+| `src/yatzy/app.py` | The whole game: the scoring, the dice, the state and the user interface |
+| `src/yatzy/yatzy.tcss` | The look of the game, in Textual's CSS |
+| `src/yatzy/__main__.py` | Starts the game: `python -m yatzy` |
+| `tests/helper.py` | A helper that plays the game through its user interface, for the tests |
+| `tests/test_characterisation.py` | A first characterisation test, an example to build on |
+| `PLAYBOOK.md` | The phases of the work |
+| `REPORT.md` | The group's report |
+
+### The test helper
+
+`tests/helper.py` gives the tests a fixture, `play`, that starts the game with Textual's `Pilot`, presses keys and
+returns what the screen shows. The dice are given by the test, the way the `play` fixture in exercise 06 gave the
+answers:
+
+```python
+from helper import choose, hold, roll
+
+
+def test_held_dice_stay_on_the_next_roll(play):
+    screen = play([1, 2, 3, 4, 5, 6, 6, 6], roll() + hold(1, 2) + roll() + choose("Chance"))
+
+    assert screen.scores["Chance"] == "21"
+```
+
+`screen` has the Score and Possible columns of the scorecard (`screen.scores`, `screen.possible`, by row name), the
+round line (`screen.info`), the message to the player (`screen.status`) and the final score on the end screen
+(`screen.final`). The docstrings in `helper.py` say more.
+
+The helper knows the game only by what a player sees: the names of the rows, and the ids of a few widgets
+(`#scorecard`, `#info`, `#status`, and the end screen `#end` with `#final`). Keep those when you change the code, and
+the tests that use the helper keep working through every refactoring.

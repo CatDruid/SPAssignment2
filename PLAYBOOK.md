@@ -1,0 +1,169 @@
+# Playbook: how the group works
+
+The work goes in seven phases. The first ones are done together and step by step; then the code is split in three
+parts and each of you improves your own; at the end you measure again and write the report together. The last phase
+is optional.
+
+| Phase | Who | What you end with |
+|---|---|---|
+| 1. Explore and measure | The whole group | Notes in `REPORT.md`, `metrics/before.txt`, the tag `before` |
+| 2. Characterisation tests | The whole group | Tests through the user interface that pin down what the game does |
+| 3. Split the code in three parts | The whole group | `scoring`, `game` and `app`, with clear boundaries |
+| 4. Improve your part | One part each | Tests, seams, refactorings, bugs fixed test first |
+| 5. A new feature with TDD | The group chooses | A feature, its tests first in the history |
+| 6. Measure again and report | The whole group | `metrics/after.txt`, the tag `after`, `REPORT.md` |
+| 7. Optional: improve the metrics | The group | The tag `extra`, a section in `REPORT.md` |
+
+You have the tools for every phase from the exercises: characterisation tests and seams from 06, refactoring in
+small steps from 07, measuring from 08. The group's git history shows how you worked, so commit small and often, with
+messages that say what changed and why, and run `uv run poe check` before each commit.
+
+## 1. Explore and measure
+
+Set up the repo as in [`README.md`](README.md), and play a few games each.
+
+Then play like a tester. Try what a player should not do, or might: score before you roll, hold after the last roll,
+choose the same category twice, aim for exactly 63 in the upper section. Compare the points with the rules in the
+README. Write down what you find, but **do not fix anything yet**: a bug fix changes the behaviour, and comes later,
+with a test that shows the bug first.
+
+Read `src/yatzy/app.py` together, and note in `REPORT.md`, under *What we found*:
+
+- **The layers.** Four things are mixed in one class: the scoring rules, the dice, the state of the game (rolls, held
+  dice, the scorecard, the bonus) and the user interface. Where in the code is each one? Which methods do more than
+  one of them?
+- **The smells,** with their names from exercise 07 and the line.
+- **What makes it hard to test,** and how a test could get around it today.
+- **The bugs** you found, by playing and by reading.
+
+Measure the code as you got it, the way you did in 08, and mark the commit with a tag:
+
+```bash
+mkdir -p metrics
+{ uv run poe metrics; uv run poe lint; uv run poe coverage; } > metrics/before.txt 2>&1
+git add metrics/before.txt
+git commit -m "Measurements before we change anything"
+git tag before
+git push
+git push origin before
+```
+
+## 2. Characterisation tests
+
+Before you change the code, pin down what it does, through the user interface, the only way into it today.
+`tests/helper.py` plays the game for you: the README shows how, and `tests/test_characterisation.py` has a first
+test to copy.
+
+Write the tests together, or share out the areas: rolling and holding, each scoring category, the messages when a
+move is refused, the bonus, a whole game to the end screen. A test of a bug pins down the bug: it asserts what the
+code does, not what it should do, and says so in a comment. You change that test when you fix the bug.
+
+Check with `uv run poe coverage` what is not covered yet, and check that the tests test something: change a number
+in the code, see a test go red, and undo the change.
+
+You are done when you dare to move the code around: the scoring of every category, and the flow of a round and of a
+game, are pinned down.
+
+## 3. Split the code in three parts
+
+Agree, together, on how the code is split into three modules, each with a clear job, and on the boundaries between
+them: the names of the functions and classes, and the data they pass. Write the boundaries down in `REPORT.md`.
+
+1. **`scoring`**: the rules. Given a category and five dice, how many points? And the bonus. Pure functions, with no
+   state, no dice and no Textual.
+2. **`game`**: a game of Yatzy without any user interface. The dice and the rolls, the held dice, the scorecard, the
+   rounds, the sums and the bonus, and the rules for what a player may do and when.
+3. **`app`**: the user interface, in Textual. It shows the game and passes the player's keys on to it, and does no
+   counting or deciding of its own.
+
+Do the split as refactorings, in small steps with the tests green: move the code first, as it is, and improve it in
+phase 4. The characterisation tests keep working as long as the rows of the scorecard and the ids in `helper.py`
+stay the same.
+
+## 4. Improve your part
+
+Each of you takes one part, and improves it: you write its tests, open its seams, refactor it and fix its bugs. That
+way everyone writes both tests and code, and you do not change the same file at the same time. In a group of two,
+share the third part, or do it together. Who did what shows in the history, and you say it in `REPORT.md`.
+
+Talk to each other when a boundary has to change: it is the others' code that calls yours.
+
+**`scoring`.** The bugs are here.
+
+- Test each category on its own, without the user interface: `pytest.mark.parametrize` gives a table of dice and
+  points, one row per case. Think of the edge cases: two pairs of the same face, five of a kind, a straight with a
+  duplicate.
+- Fix each bug as a change of its own: a test that shows it, red, then the fix, green. Then the characterisation test
+  that pinned the bug changes with it.
+- The smells: duplicated code, magic numbers, a long chain of `if`. What is the structure behind the rules?
+
+**`game`.** The state and the dice.
+
+- The dice come from `random`: give the game its random generator from outside, as in 06, so that a test decides the
+  dice. If it takes the `random` module by default, the helper's dice keep working.
+- Test the rules of a round without Textual: three rolls, held dice stay, a category is used once, the game ends
+  after 15 rounds, the sums and the bonus.
+- Which data belongs to the game, and which methods change it? How does the user interface learn that a move is not
+  allowed?
+
+**`app`.** The user interface.
+
+- Make it thin: it asks the game, and shows the answer. Every calculation or decision left in it is a candidate to
+  move.
+- The characterisation tests through `helper.py` are its tests. Keep them green, and add what the new code needs.
+- The look is fine: keep it. Small widgets of your own (a die, the end screen) can make the code easier to read.
+- Check the `# noqa` comments: each one turns off a rule of the linter. Is there a reason left for it?
+
+## 5. A new feature with TDD
+
+Add a feature the game does not have, test first: a failing test, the code that makes it pass, a refactoring, and so
+on. The history shows red, green, refactor. Choose something the group finds fun, of a size that fits. Some ideas:
+
+- Undo the last score, before the next roll.
+- A highscore list, kept in a file between games.
+- Two or more players, taking turns.
+- A hint: which category gives the most points now.
+- Statistics for the game: the number of Yatzys, the average score per round.
+- Maxi Yatzy: six dice, more categories.
+
+Most features start in `game` or `scoring`, where they are easy to test, and end with a key or a widget in `app`.
+
+## 6. Measure again and report
+
+Measure the code the same way as in phase 1, and tag the commit:
+
+```bash
+{ uv run poe metrics; uv run poe lint; uv run poe coverage; } > metrics/after.txt 2>&1
+git add metrics/after.txt
+git commit -m "Measurements after our work"
+git tag after
+git push
+git push origin after
+```
+
+Then write `REPORT.md` together, from your notes, the measurements and the history. It is 1–2 pages, and it is what
+you present at the seminar.
+
+## 7. Optional: improve the metrics
+
+When the work is tagged `after`, you may go on and try to improve the numbers further: complexity, maintainability,
+coverage, or something you choose to measure. Tag the result `extra`, and write in its own section of `REPORT.md`
+what you did, how the numbers changed, and whether the code got better or only the numbers did. Exercise 08 and
+Goodhart's law are a good starting point. This phase does not affect the grade, but it is good material for the
+seminar and for Assignment 3.
+
+## The seminar
+
+Each group presents its findings in 3–5 minutes, from `REPORT.md`: what you found, what you changed, how the tests
+made it safe, the new feature, and the numbers. Show code and tests where they help.
+
+Before the seminar, read the repos of the other groups in your block: the README, `REPORT.md`, the tests and the
+history. Prepare two or three questions or comments for each group: what was good, what could have been done
+differently.
+
+## Before you hand in
+
+- `uv run poe check` passes on the default branch.
+- The tags `before` and `after` (and `extra`, if you did phase 7) are pushed.
+- `REPORT.md` is filled in, with every member and their part.
+- The repo can be read by the teacher and the other groups.
