@@ -7,7 +7,7 @@ The game looks good and plays well. The code behind it does not: it was written 
 name, and it has bugs. Your group puts it under test, takes it apart, improves it and measures what changed. How,
 step by step, is in [`PLAYBOOK.md`](PLAYBOOK.md). What you found and did goes in [`REPORT.md`](REPORT.md).
 
-This file stays as it is: it tells you how to run the code and the tools.
+This file tells you how to run the code and the tools. Keep it true: when you add a key or a module, add it here.
 
 ## Get the code
 

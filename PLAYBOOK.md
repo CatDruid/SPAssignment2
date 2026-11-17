@@ -157,6 +157,12 @@ on. The history shows red, green, refactor. Choose something the group finds fun
 
 Most features start in `game` or `scoring`, where they are easy to test, and end with a key or a widget in `app`.
 
+- Commit the red test as in phase 4, with `@pytest.mark.xfail(strict=True)`, and remove the mark in the commit that
+  makes it pass.
+- A test that only checks that nothing changed ("the hint uses no roll") passes before the feature exists, so it is
+  not red: pair it with an assert on what the feature does.
+- A new key goes in the footer through `BINDINGS`; write it in the report too.
+
 ## 6. Measure again and report
 
 Measure the code the same way as in phase 1, and tag the commit:
@@ -169,6 +175,9 @@ git tag after
 git push
 git push origin after
 ```
+
+More lines of code after is not worse in itself: compare the worst function, the number over the limits, and
+the size per function, as in 08. The number of tests is in the summary line of pytest, in the coverage part.
 
 Then write `REPORT.md` together, from your notes, the measurements and the history. It is 1–2 pages, and it is what
 you present at the seminar. Read it through as a whole: the notes from phase 1 describe the code before, and each of
