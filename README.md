@@ -71,9 +71,15 @@ Everything runs through `uv run poe`, which lists the tasks when you run it with
 | `uv run poe metrics` | Measure the code: complexity (radon, complexipy), maintainability and size |
 
 The settings of every tool are in `pyproject.toml`. Ruff allows lines of 100 characters and a cyclomatic complexity
-of 10 per function.
+of 10 per function. When `check` fails on the order of the imports or on the formatting, `uv run poe fix` sorts it
+out; read what it changed before you commit.
+
+Tests through the user interface are slow. `PLAYBOOK.md`, phase 2, shows how to run only some of them while you
+work.
 
 ## What is where
+
+The repo as you get it. Phase 3 of the playbook splits `app.py` into more modules.
 
 | Path | What |
 |---|---|
@@ -102,9 +108,14 @@ def test_held_dice_stay_on_the_next_roll(play):
 ```
 
 `screen` has the Score and Possible columns of the scorecard (`screen.scores`, `screen.possible`, by row name), the
-round line (`screen.info`), the message to the player (`screen.status`) and the final score on the end screen
-(`screen.final`). The docstrings in `helper.py` say more.
+dice and which are held (`screen.dice`, `screen.held`), the round line (`screen.info`), the message to the player
+(`screen.status`) and, when the game is over, the end screen (`screen.final`, `screen.details`, `screen.verdict`).
+The docstrings in `helper.py` say more.
+
+Each roll takes one value from the list of dice for each die that is not held: five for the first roll of a round,
+three when two dice are held. If the list runs out, the test fails with *the test gave too few dice*.
 
 The helper knows the game only by what a player sees: the names of the rows, and the ids of a few widgets
-(`#scorecard`, `#info`, `#status`, and the end screen `#end` with `#final`). Keep those when you change the code, and
+(`#scorecard`, `#die0` to `#die4`, `#info`, `#status`, and the end screen `#end` with `#final`, `#details` and
+`#verdict`). Keep those when you change the code, and
 the tests that use the helper keep working through every refactoring.

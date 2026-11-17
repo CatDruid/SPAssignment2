@@ -6,11 +6,11 @@ Write as you go: notes from each phase are much easier to turn into a report tha
 each phase asks you to note down.
 -->
 
-| Member | Part | Email |
-|---|---|---|
-| *name* | *scoring, game or app* | *email* |
-| *name* | | |
-| *name* | | |
+| Member | Part |
+|---|---|
+| *name* | *scoring, game or app* |
+| *name* | |
+| *name* | |
 
 ## What we found
 

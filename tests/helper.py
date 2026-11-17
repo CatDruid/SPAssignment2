@@ -2,8 +2,11 @@
 
 The helper drives the app with Textual's Pilot, the way a player does with the keyboard, and
 gives the test what the screen shows. It knows the game only by what a player sees: the rows of
-the scorecard, and the ids of a few widgets (#scorecard, #info, #status, and the end screen #end
-with #final). Keep those when you refactor, and the tests that use the helper keep working.
+the scorecard, the dice as they are drawn, and the ids of a few widgets (#scorecard, #die0 to
+#die4, #info, #status, and the end screen #end with #final, #details and #verdict). Keep those
+when you refactor, and the tests that use the helper keep working.
+
+The helper is yours: extend it when your tests need to see more of the screen.
 """
 
 import asyncio
@@ -36,6 +39,9 @@ ROWS = [
     "Total",
 ]
 
+# The parts of the end screen the helper reads, by id.
+END = ["final", "details", "verdict"]
+
 
 @dataclass
 class Screen:
@@ -43,9 +49,13 @@ class Screen:
 
     scores: dict[str, str]  # the Score column, by row: {"Chance": "15", "Yatzy": "", ...}
     possible: dict[str, str]  # the Possible column, by row
+    dice: list[int]  # the five dice, left to right; 0 before the first roll of a round
+    held: list[bool]  # which of the dice are held
     info: str  # the line with the round and the rolls left
     status: str  # the message to the player
-    final: str | None  # the final score on the end screen, or None while the game goes on
+    final: str | None = None  # the end screen: the final score, or None while the game goes on
+    details: str | None = None  # the end screen: the upper section and the bonus
+    verdict: str | None = None  # the end screen: what the game says about the score
 
 
 def roll() -> list[str]:
@@ -77,7 +87,14 @@ def play(monkeypatch):
 
     def run(dice: list[int], keys: list[str]) -> Screen:
         values = iter(dice)
-        monkeypatch.setattr("random.randint", lambda low, high: next(values))
+
+        def randint(low: int, high: int) -> int:
+            value = next(values, None)
+            if value is None:
+                raise AssertionError(f"the test gave too few dice: {len(dice)} were used up")
+            return value
+
+        monkeypatch.setattr("random.randint", randint)
         return asyncio.run(_drive(keys))
 
     return run
@@ -94,13 +111,16 @@ async def _drive(keys: list[str]) -> Screen:
             else:
                 await pilot.press(key)
         await pilot.pause()
-        final = None
-        if app.screen.id == "end":
-            final = str(app.screen.query_one("#final", Static).content)
-        return Screen(
+        dice = [str(app.query_one(f"#die{i}", Static).content) for i in range(5)]
+        screen = Screen(
             scores={row: str(table.get_cell(row, "score")) for row in ROWS},
             possible={row: str(table.get_cell(row, "possible")) for row in ROWS},
+            dice=[die.count("●") for die in dice],  # a die shows its value as pips
+            held=["HELD" in die for die in dice],
             info=str(app.query_one("#info", Static).content),
             status=str(app.query_one("#status", Static).content),
-            final=final,
         )
+        if app.screen.id == "end":
+            for key in END:
+                setattr(screen, key, str(app.screen.query_one(f"#{key}", Static).content))
+        return screen

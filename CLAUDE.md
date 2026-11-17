@@ -46,8 +46,9 @@ Be careful with:
   `pip install` or activate the venv by hand.
 - The code is in `src/yatzy/` (src layout), the tests in `tests/`. Tests use pytest; code with dice takes its random
   generator as a parameter so that tests can control it.
-- The tests through `helper.py` depend on the row names of the scorecard and the widget ids `#scorecard`, `#info`,
-  `#status`, `#end` and `#final`: keep them.
+- The tests through `helper.py` depend on the row names of the scorecard, the drawing of the dice and the widget ids
+  `#scorecard`, `#die0`–`#die4`, `#info`, `#status`, `#end`, `#final`, `#details` and `#verdict`: keep them.
+- Tests through the user interface are slow; run a subset while working (`uv run pytest <file> -x`, `-k`, `-n auto`).
 - `uv run poe check` (ruff lint, ruff format check, pytest) should pass before each commit. Settings are in
   `pyproject.toml`.
 - Small commits with messages that say what changed and why; in TDD, the history shows red, green, refactor.

@@ -41,8 +41,8 @@ Measure the code as you got it, the way you did in 08, and mark the commit with 
 ```bash
 mkdir -p metrics
 { uv run poe metrics; uv run poe lint; uv run poe coverage; } > metrics/before.txt 2>&1
-git add metrics/before.txt
-git commit -m "Measurements before we change anything"
+git add metrics/before.txt REPORT.md
+git commit -m "What we found, and the measurements before we change anything"
 git tag before
 git push
 git push origin before
@@ -59,7 +59,21 @@ move is refused, the bonus, a whole game to the end screen. A test of a bug pins
 code does, not what it should do, and says so in a comment. You change that test when you fix the bug.
 
 Check with `uv run poe coverage` what is not covered yet, and check that the tests test something: change a number
-in the code, see a test go red, and undo the change.
+in the code, see a test go red, and undo the change. You do not need 100 %: some lines in the code cannot be reached,
+and that is worth a note too.
+
+The helper returns what the screen shows: the scorecard, the dice and which are held, the messages, and the end
+screen. It is yours: if a test needs to see more, extend `helper.py`.
+
+Tests through the user interface are slow, about half a second each, and a full run soon takes a minute. While you
+work, run only the tests you are working on, and stop at the first failure; run them all, with `uv run poe check`,
+before you commit:
+
+```bash
+uv run pytest tests/test_characterisation.py -x       # one file, stop at the first failure
+uv run pytest -k "pair" -x                            # the tests whose names contain "pair"
+uv run pytest -n auto                                 # all tests, on all the cores of your computer
+```
 
 You are done when you dare to move the code around: the scoring of every category, and the flow of a round and of a
 game, are pinned down.
@@ -77,8 +91,13 @@ them: the names of the functions and classes, and the data they pass. Write the 
    counting or deciding of its own.
 
 Do the split as refactorings, in small steps with the tests green: move the code first, as it is, and improve it in
-phase 4. The characterisation tests keep working as long as the rows of the scorecard and the ids in `helper.py`
-stay the same.
+phase 4. Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing
+what the game does or opening a seam waits until phase 4. The characterisation tests keep working as long as the
+rows of the scorecard and the ids in `helper.py` stay the same.
+
+The messages to the player are part of what the tests pin down. In this phase they may stay where they are, or move
+with the code that decides them; how the game tells the user interface that a move is refused is a boundary you can
+improve in phase 4. Which row of the scorecard is which category is the user interface's business: it is layout.
 
 ## 4. Improve your part
 
@@ -108,8 +127,8 @@ Talk to each other when a boundary has to change: it is the others' code that ca
 
 **`app`.** The user interface.
 
-- Make it thin: it asks the game, and shows the answer. Every calculation or decision left in it is a candidate to
-  move.
+- Make it thin: it asks the game, and shows the answer. Every calculation or rule of the game left in it is a
+  candidate to move; the layout (which row is which category, colours, texts on the screen) belongs here.
 - The characterisation tests through `helper.py` are its tests. Keep them green, and add what the new code needs.
 - The look is fine: keep it. Small widgets of your own (a die, the end screen) can make the code easier to read.
 - Check the `# noqa` comments: each one turns off a rule of the linter. Is there a reason left for it?
@@ -134,7 +153,7 @@ Measure the code the same way as in phase 1, and tag the commit:
 
 ```bash
 { uv run poe metrics; uv run poe lint; uv run poe coverage; } > metrics/after.txt 2>&1
-git add metrics/after.txt
+git add metrics/after.txt REPORT.md
 git commit -m "Measurements after our work"
 git tag after
 git push
