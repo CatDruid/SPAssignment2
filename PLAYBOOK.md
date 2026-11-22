@@ -91,6 +91,8 @@ them: the names of the functions and classes, and the data they pass. Write the 
 3. **`app`**: the user interface, in Textual. It shows the game and passes the player's keys on to it, and does no
    counting or deciding of its own.
 
+In phase 4 each of you owns one part. A group of two splits the third part between you, or does it together.
+
 Do the split as refactorings, in small steps with the tests green: move the code first, as it is, and improve it in
 phase 4. Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing
 what the game does or opening a seam waits until phase 4. The characterisation tests keep working as long as the
