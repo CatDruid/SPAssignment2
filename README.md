@@ -28,8 +28,7 @@ Give the other members write access to the project. They clone the group's repo,
 git clone <the url of your group's project> yatzy
 ```
 
-The group's repo must be readable by the teacher and by the other groups at the seminar: make it public, or give
-them access.
+The group's repo must be readable by the teacher: make it public, or give the teacher access.
 
 ## Install and play
 

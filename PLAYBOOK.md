@@ -222,13 +222,13 @@ seminar and for Assignment 3.
 Each group presents its findings in 3–5 minutes, from `REPORT.md`: what you found, what you changed, how the tests
 made it safe, the new feature, and the numbers. Show code and tests where they help.
 
-Before the seminar, read the repos of the other groups in your block: the README, `REPORT.md`, the tests and the
-history. Prepare two or three questions or comments for each group: what was good, what could have been done
-differently.
+While the other groups in your block present, note one or two questions or comments for each of them: what was
+good, what could have been done differently, why they chose as they did. The block ends with a discussion where you
+ask them.
 
 ## Before you hand in
 
 - `uv run poe check` passes on the default branch.
 - The tags `before` and `after` (and `extra`, if you did phase 7) are pushed.
 - `REPORT.md` is filled in, with every member and their part.
-- The repo can be read by the teacher and the other groups.
+- The repo can be read by the teacher.
