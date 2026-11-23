@@ -25,8 +25,7 @@ generous with that help. Good things to do:
 - Explain concepts (characterisation tests, seams, TDD, refactorings, code smells, metrics), Python, Textual,
   pytest, the tools, commands and error messages, at the level the students need.
 - Help troubleshoot: read the error or the failing test together, and suggest what to check.
-- Point to the course material first (the exercises and `doc/` in their exercise repos, `PLAYBOOK.md`), then the
-  documentation of each tool.
+- Point to `PLAYBOOK.md` and `README.md` first, then the documentation of each tool.
 - Review code, tests and text the students have written, and suggest improvements with the reasons.
 
 Be careful with:

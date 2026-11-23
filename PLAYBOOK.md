@@ -14,10 +14,9 @@ is optional.
 | 6. Measure again and report | The whole group | `metrics/after.txt`, the tag `after`, `REPORT.md` |
 | 7. Optional: improve the metrics | The group | The tag `extra`, a section in `REPORT.md` |
 
-You have the tools for every phase from the exercises: characterisation tests and seams from 06, refactoring in
-small steps from 07, measuring from 08. The group's git history shows how you worked, so commit small and often, with
-messages that say what changed and why, and run `uv run poe check` before each commit. Read its result: in a chain
-like `uv run poe check | tail && git commit`, the commit runs even when the check fails.
+The group's git history shows how you worked, so commit small and often, with messages that say what changed and
+why, and run `uv run poe check` before each commit. Read its result: in a chain like
+`uv run poe check | tail && git commit`, the commit runs even when the check fails.
 
 ## 1. Explore and measure
 
@@ -33,11 +32,11 @@ Read `src/yatzy/app.py` together, and note in `REPORT.md`, under *What we found*
 - **The layers.** Four things are mixed in one class: the scoring rules, the dice, the state of the game (rolls, held
   dice, the scorecard, the bonus) and the user interface. Where in the code is each one? Which methods do more than
   one of them?
-- **The smells,** with their names from exercise 07 and the line.
+- **The smells,** by name, with the line.
 - **What makes it hard to test,** and how a test could get around it today.
 - **The bugs** you found, by playing and by reading.
 
-Measure the code as you got it, the way you did in 08, and mark the commit with a tag:
+Measure the code as you got it, and mark the commit with a tag:
 
 ```bash
 mkdir -p metrics
@@ -125,7 +124,7 @@ Talk to each other when a boundary has to change: it is the others' code that ca
 
 **`game`.** The state and the dice.
 
-- The dice come from `random`: give the game its random generator from outside, as in 06, so that a test decides the
+- The dice come from `random`: give the game its random generator from outside, so that a test decides the
   dice. Let it take the `random` module itself by default (not a `random.Random()`): the helper replaces
   `random.randint` in that module, so its dice keep working.
 - A test of the sums and the bonus does not need to play 15 rounds: let a test start a game from a given scorecard.
@@ -179,7 +178,7 @@ git push origin after
 ```
 
 More lines of code after is not worse in itself: compare the worst function, the number over the limits, and
-the size per function, as in 08. The number of tests is in the summary line of pytest, in the coverage part.
+the size per function. The number of tests is in the summary line of pytest, in the coverage part.
 
 Then write `REPORT.md` together, from your notes, the measurements and the history. It is 1–2 pages, and it is what
 you present at the seminar. Read it through as a whole: the notes from phase 1 describe the code before, and each of
@@ -189,8 +188,8 @@ you checks that what is written about your part is still true.
 
 When the work is tagged `after`, you may go on and try to improve the numbers further: complexity, maintainability,
 coverage, or something you choose to measure. Tag the result `extra`, and write in its own section of `REPORT.md`
-what you did, how the numbers changed, and whether the code got better or only the numbers did. Exercise 08 and
-Goodhart's law are a good starting point. This phase does not affect the grade, but it is good material for the
+what you did, how the numbers changed, and whether the code got better or only the numbers did: Goodhart's
+law is a good starting point. This phase does not affect the grade, but it is good material for the
 seminar and for Assignment 3.
 
 ## The seminar

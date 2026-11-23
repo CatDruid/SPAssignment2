@@ -16,7 +16,7 @@ each phase asks you to note down.
 
 <!--
 Phase 1. The code as you got it: the four layers (scoring, dice, state, user interface) and where in the code each
-one is, the smells you found (with their names from exercise 07, and the line), what makes the code hard to test, and
+one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
 

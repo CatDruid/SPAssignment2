@@ -33,7 +33,7 @@ them access.
 
 ## Install and play
 
-You need [uv](https://docs.astral.sh/uv/), as in the exercises. In the root of the repo:
+You need [uv](https://docs.astral.sh/uv/). In the root of the repo:
 
 ```bash
 uv sync
@@ -103,8 +103,7 @@ The repo as you get it. Phase 3 of the playbook splits `app.py` into more module
 ### The test helper
 
 `tests/helper.py` gives the tests a fixture, `play`, that starts the game with Textual's `Pilot`, presses keys and
-returns what the screen shows. The dice are given by the test, the way the `play` fixture in exercise 06 gave the
-answers:
+returns what the screen shows. The dice are given by the test:
 
 ```python
 from helper import choose, hold, roll
