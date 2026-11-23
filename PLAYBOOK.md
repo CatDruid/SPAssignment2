@@ -18,6 +18,41 @@ The group's git history shows how you worked, so commit small and often, with me
 why, and run `uv run poe check` before each commit. Read its result: in a chain like
 `uv run poe check | tail && git commit`, the commit runs even when the check fails.
 
+## Working in one repo
+
+You all push to the group's repo, set up as in [`README.md`](README.md). Pull before you start, every time:
+
+```bash
+git switch main
+git pull
+```
+
+**Phases 1–3, together.** You work on the same code, so take turns: one of you at the keyboard while the others
+read along and suggest, or one small piece each, pushed as soon as it works. Push often, so the others build on it.
+
+**Phases 4 and 5, a branch each.** Each of you works on a *feature branch* of your own, such as `scoring`, and pushes
+it to the group's repo:
+
+```bash
+git switch -c scoring
+git push -u origin scoring
+```
+
+When a piece of work is done, open a *merge request* (GitLab) or *pull request* (GitHub) to merge the branch into
+`main`. Another member reviews it: reads the changes, runs `uv run poe check`, and comments. Then merge it, and
+everyone pulls `main`. Keep the branches short-lived, merge a few times during the phase, not once at the end, and
+bring `main` into your branch when it has moved on: `git pull --no-edit origin main`.
+
+**Merge, do not squash.** GitLab and GitHub can *squash* a merge request into one commit. That throws away your
+history, the red tests committed before the code among them, and the history is how the teacher sees that you
+worked test first. Leave *Squash commits* unticked on GitLab, and choose *Create a merge commit* on GitHub.
+
+**Keep `main` green.** Merge only what passes `uv run poe check`: a broken `main` stops the whole group.
+
+If two branches change the same lines, Git stops with a *merge conflict* and marks the place in the file with
+`<<<<<<<`, `=======` and `>>>>>>>`. Edit the file to what it should be, remove the markers, `git add` it and
+`git commit`. Separate files per part, as in phase 3, keep conflicts few.
+
 ## 1. Explore and measure
 
 Set up the repo as in [`README.md`](README.md), and play a few games each.

@@ -22,7 +22,8 @@ git remote add origin <the url of your group's empty project>
 git push -u origin main
 ```
 
-Give the other members write access to the project. They clone the group's repo, not this one:
+Give the other members write access to the project: the role *Maintainer* on GitLab, *collaborator* on
+GitHub. They clone the group's repo, not this one:
 
 ```bash
 git clone <the url of your group's project> yatzy
