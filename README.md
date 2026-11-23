@@ -88,7 +88,8 @@ work.
 
 ## What is where
 
-The repo as you get it. Phase 3 of the playbook splits `app.py` into more modules.
+The repo as you get it. Phase 3 of the playbook splits `app.py` into three files: `scoring.py`, `game.py` and
+`app.py`.
 
 | Path | What |
 |---|---|

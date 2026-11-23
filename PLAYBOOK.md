@@ -80,22 +80,46 @@ game, are pinned down.
 
 ## 3. Split the code in three parts
 
-Agree, together, on how the code is split into three modules, each with a clear job, and on the boundaries between
-them: the names of the functions and classes, and the data they pass. Write the boundaries down in `REPORT.md`.
+All the code is in one file today, `src/yatzy/app.py`. Split it into three files, one per part, in the same
+package:
 
-1. **`scoring`**: the rules. Given a category and five dice, how many points? And the bonus. Pure functions, with no
+```
+src/yatzy/
+├── scoring.py    new: the rules
+├── game.py       new: a game without a user interface
+├── app.py        what is left of today's file: the user interface
+├── yatzy.tcss    the look, as it is
+└── __main__.py   starts the game, as it is
+```
+
+Agree, together, on what goes in each file, and on the boundaries between them: the names of the functions and
+classes, and the data they pass. Write the boundaries down in `REPORT.md`.
+
+1. **`scoring.py`**: the rules. Given a category and five dice, how many points? And the bonus. Pure functions, with no
    state, no dice and no Textual.
-2. **`game`**: a game of Yatzy without any user interface. The dice and the rolls, the held dice, the scorecard, the
+2. **`game.py`**: a game of Yatzy without any user interface. The dice and the rolls, the held dice, the scorecard, the
    rounds, the sums and the bonus, and the rules for what a player may do and when.
-3. **`app`**: the user interface, in Textual. It shows the game and passes the player's keys on to it, and does no
+3. **`app.py`**: the user interface, in Textual. It shows the game and passes the player's keys on to it, and does no
    counting or deciding of its own.
 
 In phase 4 each of you owns one part. A group of two splits the third part between you, or does it together.
 
-Do the split as refactorings, in small steps with the tests green: move the code first, as it is, and improve it in
-phase 4. Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing
-what the game does or opening a seam waits until phase 4. The characterisation tests keep working as long as the
-rows of the scorecard and the ids in `helper.py` stay the same.
+Do the split as refactorings, in small steps with the tests green, and commit after each step: move the code first,
+as it is, and improve it in phase 4. A good order:
+
+1. Move `calc` to `scoring.py` as a function, `score(category, dice)`, with the list of categories, and let `app.py`
+   import it.
+2. Create a class `Game` in `game.py` and move the state into it (`self.d`, `self.h`, `self.r`, `self.sc`,
+   `self.turn`), so that the app has one `self.game`. Then move the code that changes the state, one method at a
+   time: the roll, the hold, the score, the sums and the bonus.
+3. What is left in `app.py` shows the game and passes the keys on.
+
+`app.py` imports from `game.py`, and `game.py` from `scoring.py`, never the other way round: the rules know nothing of
+the game, and the game nothing of Textual.
+
+Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing what the
+game does or opening a seam waits until phase 4. The characterisation tests keep working as long as the rows of the
+scorecard and the ids in `helper.py` stay the same.
 
 The messages to the player are part of what the tests pin down. In this phase they may stay where they are, or move
 with the code that decides them; how the game tells the user interface that a move is refused is a boundary you can
@@ -138,7 +162,8 @@ Talk to each other when a boundary has to change: it is the others' code that ca
 - Make it thin: it asks the game, and shows the answer. Every calculation or rule of the game left in it is a
   candidate to move; the layout (which row is which category, colours, texts on the screen) belongs here.
 - The characterisation tests through `helper.py` are its tests. Keep them green, and add what the new code needs.
-- The look is fine: keep it. Small widgets of your own (a die, the end screen) can make the code easier to read.
+- The look is fine: keep it. Small widgets of your own (a die, the end screen) can make the code easier to read,
+  and they may get a file of their own, for example `widgets.py` next to `app.py`. The part is still `app`.
 - Check the `# noqa` comments: each one turns off a rule of the linter. Remove the reason, for example by splitting
   a long method, and then the comment; removing only the comment makes `check` fail.
 - Constants the user interface shows (15 rounds, 3 rolls, the bonus limit 63) belong to the rules: agree with the
