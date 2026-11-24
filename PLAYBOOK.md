@@ -137,7 +137,8 @@ classes, and the data they pass. Write the boundaries down in `REPORT.md`.
 3. **`app.py`**: the user interface, in Textual. It shows the game and passes the player's keys on to it, and does no
    counting or deciding of its own.
 
-In phase 4 each of you owns one part. A group of two splits the third part between you, or does it together.
+In phase 4 each of you owns one part. A group of two splits the third part between you, or does it together; in a
+group of four, two of you share one part.
 
 Do the split as refactorings, in small steps with the tests green, and commit after each step: move the code first,
 as it is, and improve it in phase 4. A good order:
@@ -164,7 +165,8 @@ improve in phase 4. Which row of the scorecard is which category is the user int
 
 Each of you takes one part, and improves it: you write its tests, open its seams, refactor it and fix its bugs. That
 way everyone writes both tests and code, and you do not change the same file at the same time. In a group of two,
-share the third part, or do it together. Who did what shows in the history, and you say it in `REPORT.md`.
+share the third part, or do it together; in a group of four, two of you share one part, for example `scoring`, with
+a branch each for different categories. Who did what shows in the history, and you say it in `REPORT.md`.
 
 Talk to each other when a boundary has to change: it is the others' code that calls yours.
 

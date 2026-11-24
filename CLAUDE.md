@@ -6,7 +6,7 @@ Context for an AI assistant working in this repository. The group that owns it m
 
 A group's repository for Assignment 2 in the course DA214A Methods for Sustainable Programming at Kristianstad
 University (HKR), the module *Test-Driven Development*. It started as a copy of the course's Yatzy template: a
-working game in Textual with poorly written code, no real tests and a few bugs. The group, two or three students,
+working game in Textual with poorly written code, no real tests and a few bugs. The group, two to four students,
 puts the code under test, splits it into three parts (`scoring`, `game`, `app`), each student improves one part, adds
 a new feature with TDD, measures before and after, and writes `REPORT.md`. The work is presented at a seminar.
 
