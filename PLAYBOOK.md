@@ -151,11 +151,12 @@ as it is, and improve it in phase 4. A good order:
 3. What is left in `app.py` shows the game and passes the keys on.
 
 `app.py` imports from `game.py`, and `game.py` from `scoring.py`, never the other way round: the rules know nothing of
-the game, and the game nothing of Textual.
+the game, and the game nothing of Textual. The split is itself a big seam: once the rules and the game are out of
+`app.py`, they can be tested without the user interface.
 
-Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing what the
-game does or opening a seam waits until phase 4. The characterisation tests keep working as long as the rows of the
-scorecard and the ids in `helper.py` stay the same.
+Moving code, extracting a function, renaming and deleting dead code are fine now; fixing a bug, changing what the game
+does or opening the smaller seams, such as passing in the random generator, waits until phase 4. The characterisation
+tests keep working as long as the rows of the scorecard and the ids in `helper.py` stay the same.
 
 The messages to the player are part of what the tests pin down. In this phase they may stay where they are, or move
 with the code that decides them; how the game tells the user interface that a move is refused is a boundary you can
