@@ -78,8 +78,9 @@ Read `src/yatzy/app.py` together, and note in `REPORT.md`, under *What we found*
 - **The layers.** Four things are mixed in one class: the scoring rules, the dice, the state of the game (rolls, held
   dice, the scorecard, the bonus) and the user interface. Where in the code is each one? Which methods do more than
   one of them?
-- **The smells,** by name, with the line.
-- **What makes it hard to test,** and how a test could get around it today.
+- **The smells,** with the line. Describe them in your own words now, and add their names later, when you know them.
+- **What makes it hard to test,** and how a test could get around it today. A first guess is enough; come back to it
+  when you start on the tests.
 - **The bugs** you found, by playing and by reading.
 
 Measure the code as you got it, and mark the commit with a tag:
