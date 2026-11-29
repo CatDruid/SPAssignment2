@@ -18,6 +18,12 @@ The group's git history shows how you worked, so commit small and often, with me
 why, and run `uv run poe check` before each commit. Read its result: in a chain like
 `uv run poe check | tail && git commit`, the commit runs even when the check fails.
 
+**Keep a diary.** After each work session, write a few lines each in `diary/<your name>.md` in the group's repo,
+and commit them with the work: the date, what you did, what you decided together and why, what went wrong, and the
+commits it is in. A file each keeps the diaries out of each other's way. The diary is what `REPORT.md` and the
+seminar are written from, and it is your material for the chapter on teamwork in your report in Assignment 3,
+written weeks later, when the details are gone.
+
 ## Working in one repo
 
 You all push to the group's repo, set up as in [`README.md`](README.md). Pull before you start, every time:
@@ -243,9 +249,9 @@ git push origin after
 More lines of code after is not worse in itself: compare the worst function, the number over the limits, and
 the size per function. The number of tests is in the summary line of pytest, in the coverage part.
 
-Then write `REPORT.md` together, from your notes, the measurements and the history. It is 1–2 pages, and it is what
-you present at the seminar. Read it through as a whole: the notes from phase 1 describe the code before, and each of
-you checks that what is written about your part is still true.
+Then write `REPORT.md` together, from your notes, your diaries, the measurements and the history. It is 1–2 pages, and
+it is what you present at the seminar. Read it through as a whole: the notes from phase 1 describe the code before, and
+each of you checks that what is written about your part is still true.
 
 ## 7. Optional: improve the metrics
 
