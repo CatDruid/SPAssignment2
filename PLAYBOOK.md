@@ -26,6 +26,11 @@ written weeks later, when the details are gone.
 
 ## Working in one repo
 
+Agree early on how you work: how often you meet, how you review each other's code, and, in phase 3, the boundaries
+between the parts. Commit with your own git name and email (`git config user.name` and `user.email`), so the
+history shows who did what. If the group does not work, talk about it early, and contact the teacher if you cannot
+solve it yourselves.
+
 You all push to the group's repo, set up as in [`README.md`](README.md). Pull before you start, every time:
 
 ```bash
@@ -261,7 +266,27 @@ what you did, how the numbers changed, and whether the code got better or only t
 law is a good starting point. This phase does not affect the grade, but it is good material for the
 seminar and for Assignment 3.
 
+## What is needed to pass
+
+- The game still works, and `uv run poe check` passes, without rules turned off for no reason (`# noqa`).
+- The code is split into `scoring`, `game` and `app`, with the rules and the game testable without the user
+  interface.
+- The tests pin down what the game does: unit tests of `scoring` and `game`, and characterisation tests through the
+  user interface. Together they cover at least about 80 % of the code.
+- The bugs you found are fixed, each with a test that showed the bug first.
+- The new feature is built test first, visibly so in the history: red, green, refactor.
+- The history has small commits with messages that say what changed and why, with the tests green after each one.
+- `metrics/before.txt` and `metrics/after.txt` are measured at the tags `before` and `after`, both pushed.
+- `REPORT.md` is filled in: what you found, how you worked, the numbers before and after, the new feature, and what
+  you take with you.
+- Every member has a part and commits of their own, and takes part in the presentation and the discussion at the
+  seminar.
+
 ## The seminar
+
+Be done before the seminar: the work is tagged `after`, and `REPORT.md` is written. You present from it, and the
+other groups ask about it. The hand-in comes a few days after the seminar, which gives you time to go through the
+list below and submit, not to do the work.
 
 Each group presents its findings in 3–5 minutes, from `REPORT.md`: what you found, what you changed, how the tests
 made it safe, the new feature, and the numbers. Show code and tests where they help.
