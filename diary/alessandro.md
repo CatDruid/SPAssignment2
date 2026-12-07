@@ -1,0 +1,4 @@
+12/7
+We analyzed the codebase, how it was functioning, the functions wherein the various parts shall be divided out from, which code smells it had, what changes we'd make and what difficulties could it pose to testing. As the codebase was generally obfuscated, this took a few hours of going systematically part by part until geting a generally holistic image of how the whole is functioning and how interwoven all the parts are (which is, in turn, the heart of the issue, everything is considerably interwoven and obfuscated).
+
+This was also generally good for analyzing how the work could be divided out later on and which parts would be of interest for each, nevertheless, this was a preliminary phase.
