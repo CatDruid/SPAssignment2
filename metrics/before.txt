@@ -1,0 +1,118 @@
+Poe => radon cc --show-complexity --average src
+src/yatzy/app.py
+    M 177:4 YatzyApp.calc - F (41)
+    M 286:4 YatzyApp.show - C (13)
+    M 238:4 YatzyApp.action_score - C (12)
+    C 81:0 YatzyApp - B (8)
+    M 57:4 EndScreen.compose - B (6)
+    M 149:4 YatzyApp.action_roll - B (6)
+    C 43:0 EndScreen - A (4)
+    M 344:4 YatzyApp.old_bonus - A (4)
+    M 119:4 YatzyApp.on_mount - A (3)
+    M 166:4 YatzyApp.action_hold - A (3)
+    M 107:4 YatzyApp.compose - A (2)
+    M 51:4 EndScreen.__init__ - A (1)
+    M 76:4 EndScreen.action_new - A (1)
+    M 98:4 YatzyApp.__init__ - A (1)
+    M 136:4 YatzyApp.new_game - A (1)
+    M 146:4 YatzyApp.action_new_game - A (1)
+    M 283:4 YatzyApp.on_data_table_row_selected - A (1)
+
+17 blocks (classes, functions, methods) analyzed.
+Average complexity: B (6.352941176470588)
+Poe => radon mi --show src
+src/yatzy/__init__.py - A (100.00)
+src/yatzy/__main__.py - A (100.00)
+src/yatzy/app.py - A (20.31)
+Poe => radon raw --summary src
+src/yatzy/__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src/yatzy/__main__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src/yatzy/app.py
+    LOC: 348
+    LLOC: 274
+    SLOC: 313
+    Comments: 10
+    Single comments: 10
+    Multi: 0
+    Blank: 25
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 3%
+** Total **
+    LOC: 354
+    LLOC: 278
+    SLOC: 315
+    Comments: 10
+    Single comments: 12
+    Multi: 0
+    Blank: 27
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 3%
+Poe => complexipy --ignore-complexity src
+──────────────────────────────── 🐙 complexipy ─────────────────────────────────
+src/yatzy/app.py
+    EndScreen::__init__ 0  ✅  PASSED  
+    EndScreen::action_new 0  ✅  PASSED  
+    YatzyApp::__init__ 0  ✅  PASSED  
+    YatzyApp::action_new_game 0  ✅  PASSED  
+    YatzyApp::new_game 0  ✅  PASSED  
+    YatzyApp::on_data_table_row_selected 0  ✅  PASSED  
+    YatzyApp::compose 1  ✅  PASSED  
+    YatzyApp::on_mount 2  ✅  PASSED  
+    YatzyApp::action_hold 3  ✅  PASSED  
+    YatzyApp::old_bonus 3  ✅  PASSED  
+    EndScreen::compose 6  ✅  PASSED  
+    YatzyApp::action_roll 7  ✅  PASSED  
+    YatzyApp::action_score 15  ✅  PASSED  
+    YatzyApp::show 29  ❌  FAILED  
+    YatzyApp::calc 53  ❌  FAILED  
+────────────────────────── 🎉 Analysis completed! 🎉 ───────────────────────────
+Poe => ruff check
+All checks passed!
+Poe => pytest --cov --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/catdruid/Documents/School/SustainableProgramming/Assignment2GP/yatzy
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, xdist-3.8.0, platformdirs-4.14.5
+collected 1 item
+
+tests/test_characterisation.py .                                         [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+src/yatzy/__init__.py       0      0      0      0   100%
+src/yatzy/__main__.py       2      2      0      0     0%   3-5
+src/yatzy/app.py          259     83    130     26    67%   52-55, 58-74, 77-78, 137-144, 147, 151-153, 155, 157->156, 161, 168-175, 197, 203, 205, 207, 212, 217, 222, 225, 229, 233->exit, 235, 244, 246-248, 252-254, 256-258, 262, 272-281, 291, 301, 315, 326-327, 332, 345-348
+-------------------------------------------------------------------
+TOTAL                     261     85    130     26    66%
+============================== 1 passed in 0.48s ===============================
