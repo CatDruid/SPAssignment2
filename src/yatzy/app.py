@@ -2,6 +2,8 @@
 
 import random
 
+from game.py import Game
+
 from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -9,24 +11,6 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
-# the categories
-cats = [
-    "Ones",
-    "Twos",
-    "Threes",
-    "Fours",
-    "Fives",
-    "Sixes",
-    "One pair",
-    "Two pairs",
-    "Three of a kind",
-    "Four of a kind",
-    "Small straight",
-    "Large straight",
-    "Full house",
-    "Chance",
-    "Yatzy",
-]
 
 # pips for each side of the die, row by row
 faces = {
@@ -133,152 +117,18 @@ class YatzyApp(App):
         self.msg = "Press space to roll the dice."
         self.show()
 
-    def new_game(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
-        self.sc = {}
-        self.turn = 1
-        self.msg = "A new game. Press space to roll the dice."
-        self.query_one(DataTable).move_cursor(row=0)
-        self.show()
+    
 
     def action_new_game(self):
         self.new_game()
 
-    def action_roll(self):
-        if self.r == 0:
-            self.msg = "No rolls left: choose a category and press enter."
-            self.show()
-            return
-        if self.turn > 15:
-            return
-        for i in range(5):
-            if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
-        self.r = self.r - 1
-        if self.r == 0:
-            self.msg = "Choose a category and press enter."
-        else:
-            self.msg = "Hold dice with 1-5 and roll again, or score."
-        self.show()
+    
 
-    def action_hold(self, i):
-        # you can only hold after the first roll
-        if self.r == 3:
-            self.msg = "Roll the dice first."
-        elif self.r == 0:
-            self.msg = "No rolls left: choose a category."
-        else:
-            self.h[i] = not self.h[i]
-            self.msg = ""
-        self.show()
+    
 
-    def calc(self, c, d):  # noqa: C901
-        # count the dice
-        n = [0, 0, 0, 0, 0, 0, 0]
-        for x in d:
-            n[x] = n[x] + 1
-        if c == "Ones":
-            return n[1] * 1
-        elif c == "Twos":
-            return n[2] * 2
-        elif c == "Threes":
-            return n[3] * 3
-        elif c == "Fours":
-            return n[4] * 4
-        elif c == "Fives":
-            return n[5] * 5
-        elif c == "Sixes":
-            return n[6] * 6
-        elif c == "One pair":
-            for v in range(1, 7):
-                if n[v] >= 2:
-                    return v * 2
-            return 0
-        elif c == "Two pairs":
-            p = []
-            for v in range(1, 7):
-                if n[v] >= 2:
-                    p.append(v)
-                if n[v] >= 4:
-                    p.append(v)
-            if len(p) >= 2:
-                return p[-1] * 2 + p[-2] * 2
-            return 0
-        elif c == "Three of a kind":
-            for v in range(6, 0, -1):
-                if n[v] >= 3:
-                    return v * 3
-            return 0
-        elif c == "Four of a kind":
-            for v in range(6, 0, -1):
-                if n[v] >= 4:
-                    return v * 4
-            return 0
-        elif c == "Small straight":
-            if n[1] == 1 and n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1:
-                return 15
-            return 0
-        elif c == "Large straight":
-            if n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1 and n[6] == 1:
-                return 20
-            return 0
-        elif c == "Full house":
-            if 3 in n and 2 in n or 5 in n:
-                return sum(d)
-            return 0
-        elif c == "Chance":
-            return sum(d)
-        elif c == "Yatzy":
-            if 5 in n:
-                return 50
-            return 0
 
-    def action_score(self):  # noqa: C901
-        t = self.query_one(DataTable)
-        c = cats[0]
-        row = t.cursor_row
-        # the rows Sum and Bonus are between the sections
-        if row < 6:
-            c = cats[row]
-        elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."
-            self.show()
-            return
-        else:
-            c = cats[row - 2]
-        if self.r == 3:
-            self.msg = "Roll the dice first."
-            self.show()
-            return
-        if c in self.sc:
-            self.msg = c + " is already used. Choose another category."
-            self.show()
-            return
-        p = self.calc(c, self.d)
-        self.sc[c] = p
-        if p == 0:
-            self.msg = c + ": 0 points. A sacrifice."
-        else:
-            self.msg = c + ": " + str(p) + " points."
-        # new turn
-        self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
-        self.show()
-        if self.turn > 15:
-            u = 0
-            for x in cats[:6]:
-                u = u + self.sc[x]
-            tot = 0
-            for x in self.sc:
-                tot = tot + self.sc[x]
-            # bonus if 63 or more
-            if u > 63:
-                tot = tot + 50
-            self.push_screen(EndScreen(tot, u, u > 63))
+
+   
 
     def on_data_table_row_selected(self, event):
         self.action_score()
@@ -341,8 +191,3 @@ class YatzyApp(App):
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
 
-    def old_bonus(self):
-        u = 0
-        for c in cats[:6]:
-            u = u + self.sc.get(c, 0)
-        return u >= 63 and 50 or 0
