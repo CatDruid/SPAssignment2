@@ -9,6 +9,7 @@ def test_a_roll_scored_as_chance(play):
 
     assert screen.scores["Chance"] == "15"
     assert screen.scores["Total"] == "15"
+    assert screen.possible["Sum"] == "0/63"
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
 
@@ -30,6 +31,8 @@ def test_a_roll_scored_as_one_to_sixes(play, category, value):
     assert screen.scores[category] == str(value * 5)
     assert screen.scores["Total"] == str(value * 5)
     assert screen.status == f"{category}: {value * 5} points."
+    assert screen.scores["Sum"] == str(value * 5)
+    assert screen.possible["Sum"] == f"{value * 5}/63"
     assert "Round 2 of 15" in screen.info
 
 
@@ -47,6 +50,30 @@ def test_a_roll_scored_as_straight(play, category, rolls, value):
     assert screen.scores["Total"] == str(value)
     assert screen.status == f"{category}: {value} points."
     assert "Round 2 of 15" in screen.info
+
+@pytest.mark.parametrize(
+    ("category", "rolls", "possible"),
+    [
+        ("Ones", [1, 1, 1, 1, 1], 5),
+        ("Twos", [2, 2, 2, 2, 2], 10),
+        ("Threes", [3, 3, 3, 3, 3], 15),
+        ("Fours", [4, 4, 4, 4, 4], 20),
+        ("Fives", [5, 5, 5, 5, 5], 25),
+        ("Sixes", [6, 6, 6, 6, 6], 30),
+        ("One pair", [1, 1, 2, 3, 4], 2),
+        ("Two pairs", [2, 2, 3, 3, 5], 10),
+        ("Three of a kind", [1, 1, 1, 3, 4], 3),
+        ("Four of a kind", [1, 1, 1, 1, 4], 4),
+        ("Small straight", [1, 2, 3, 4, 5], 15),
+        ("Large straight", [2, 3, 4, 5, 6], 20),
+        ("Full house",[1, 1, 2, 2, 2,], 8),
+        ("Chance", [1, 2, 3, 4, 5], 15),
+        ("Yatzy", [6, 6, 6, 6, 6], 50)
+    ]
+)
+def test_possible_works_for_all(play, category, rolls, possible):
+    screen = play(rolls, roll())
+    screen.possible[category] == possible
 
 
 def test_a_roll_scored_as_two_pairs(play):
