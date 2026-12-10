@@ -1,22 +1,6 @@
-# the categories
-cats = [
-    "Ones",
-    "Twos",
-    "Threes",
-    "Fours",
-    "Fives",
-    "Sixes",
-    "One pair",
-    "Two pairs",
-    "Three of a kind",
-    "Four of a kind",
-    "Small straight",
-    "Large straight",
-    "Full house",
-    "Chance",
-    "Yatzy",
-]
+from .rule_book import RULE_BOOK
 
+categories = RULE_BOOK["categories"]
 
 def score(category, dice):  # noqa: C901
     # count the dice
