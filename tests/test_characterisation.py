@@ -11,8 +11,8 @@ def test_a_roll_scored_as_chance(play):
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
 
+    #TODO: The game currently has a bug where it chooses the lowest scoring pair when you have two pairs.
 def test_a_roll_scored_as_pair_and_choose_lowest(play):
-    # The game currently has a bug where it chooses the lowest scoring pair when you have two pairs.
     screen = play([1, 1, 2, 2, 5], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "2"
     assert screen.scores["Total"] == "2"
@@ -32,7 +32,7 @@ def test_a_roll_scored_as_three_of_a_kind(play):
     assert screen.scores["Total"] == "3"
     assert screen.status == "Three of a kind: 3 points."
     assert "Round 2 of 15" in screen.info
-    
+
 def test_a_roll_scored_as_four_of_a_kind(play):
     screen = play([1, 1, 1, 1, 5], roll() + choose("Four of a kind"))
     assert screen.scores["Four of a kind"] == "4"
