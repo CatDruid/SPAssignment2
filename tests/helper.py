@@ -63,6 +63,11 @@ def roll() -> list[str]:
     return ["space"]
 
 
+def new_game() -> list[str]:
+    """Reset the game to start a new one."""
+    return ["n"]
+
+
 def hold(*dice: int) -> list[str]:
     """Return the keys that hold (or release) dice, numbered 1-5 from the left."""
     return [str(die) for die in dice]
