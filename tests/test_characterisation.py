@@ -4,7 +4,6 @@ import pytest
 
 from helper import choose, hold, new_game, roll
 
-
 def test_a_roll_scored_as_chance(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
 
@@ -170,8 +169,11 @@ def test_game_ends_after_round_15(play):
     assert screen.scores["Chance"] == "15"
     assert screen.scores["Yatzy"] == "50"
 
+
+    assert "Upper section: 21   Bonus: no" in screen.details
     assert screen.info == "Game over"
     assert screen.status == "Yatzy: 50 points." #Shows up as last entered category.
+    assert screen.verdict == "Not bad. The dice were against you."
 
 
 def test_sacrifice_message(play):
@@ -206,6 +208,22 @@ def test_bug_full_house_accepts_5_of_a_kind(play):
     assert screen.scores["Total"] == "25"
     assert screen.status == "Full house: 25 points."
     assert "Round 2 of 15" in screen.info
+
+def test_new_game_screen(play):
+    screen = (play([1, 1, 2, 2, 2], new_game()))
+    assert screen.status == "A new game. Press space to roll the dice."
+
+def test_hold_in_new_game_screen(play):
+    screen = (play([1, 1, 2, 2, 2], hold(1)))
+    assert screen.status == "Roll the dice first."
+
+def test_for_only_one_roll(play):
+    screen = play([1, 1, 2, 2, 2], roll())
+    assert screen.info == "Round 1 of 15     Rolls ● ● ○ "
+    
+def test_for_only_two_rolls(play):
+    screen = play([1, 1, 2, 2, 2, 1, 1, 2, 2, 1], roll() + roll())
+    assert screen.info == "Round 1 of 15     Rolls ● ○ ○ "
 
 # TODO: Two pairs should accept two distinct pairs
 # Right now it accepts four of a kind as two pairs
