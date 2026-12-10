@@ -4,6 +4,7 @@ import pytest
 
 from helper import choose, hold, new_game, roll
 
+
 def test_a_roll_scored_as_chance(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
 
@@ -73,11 +74,13 @@ def test_a_roll_scored_as_straight(play, category, rolls, value):
 )
 def test_possible_works_for_all(play, category, rolls, possible):
     screen = play(rolls, roll())
-    screen.possible[category] == possible
+
+    assert screen.possible[category] == str(possible)
 
 
 def test_a_roll_scored_as_two_pairs(play):
     screen = play([1, 1, 2, 2, 5], roll() + choose("Two pairs"))
+
     assert screen.scores["Two pairs"] == "6"
     assert screen.scores["Total"] == "6"
     assert screen.status == "Two pairs: 6 points."
@@ -86,6 +89,7 @@ def test_a_roll_scored_as_two_pairs(play):
 
 def test_a_roll_scored_as_three_of_a_kind(play):
     screen = play([1, 1, 1, 2, 5], roll() + choose("Three of a kind"))
+
     assert screen.scores["Three of a kind"] == "3"
     assert screen.scores["Total"] == "3"
     assert screen.status == "Three of a kind: 3 points."
@@ -94,6 +98,7 @@ def test_a_roll_scored_as_three_of_a_kind(play):
 
 def test_a_roll_scored_as_four_of_a_kind(play):
     screen = play([1, 1, 1, 1, 5], roll() + choose("Four of a kind"))
+
     assert screen.scores["Four of a kind"] == "4"
     assert screen.scores["Total"] == "4"
     assert screen.status == "Four of a kind: 4 points."
@@ -102,6 +107,7 @@ def test_a_roll_scored_as_four_of_a_kind(play):
 
 def test_new_game(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance") + new_game())
+
     assert screen.scores["Sum"] == "0"
     assert screen.scores["Total"] == "0"
     assert screen.status == "A new game. Press space to roll the dice."
@@ -238,18 +244,22 @@ def test_bug_full_house_accepts_5_of_a_kind(play):
 
 def test_new_game_screen(play):
     screen = (play([1, 1, 2, 2, 2], new_game()))
+
     assert screen.status == "A new game. Press space to roll the dice."
 
 def test_hold_in_new_game_screen(play):
     screen = (play([1, 1, 2, 2, 2], hold(1)))
+
     assert screen.status == "Roll the dice first."
 
 def test_for_only_one_roll(play):
     screen = play([1, 1, 2, 2, 2], roll())
+
     assert screen.info == "Round 1 of 15     Rolls ● ● ○ "
-    
+
 def test_for_only_two_rolls(play):
     screen = play([1, 1, 2, 2, 2, 1, 1, 2, 2, 1], roll() + roll())
+
     assert screen.info == "Round 1 of 15     Rolls ● ○ ○ "
 
 # TODO: Two pairs should accept two distinct pairs
@@ -309,6 +319,7 @@ def test_bug_bonus_is_granted_if_greater_than_63(play):
 # chooses the lowest scoring pair when you have two pairs.
 def test_bug_a_roll_scored_as_pair_and_choose_lowest(play):
     screen = play([1, 1, 2, 2, 5], roll() + choose("One pair"))
+
     assert screen.scores["One pair"] == "2"
     assert screen.scores["Total"] == "2"
     assert screen.status == "One pair: 2 points."
