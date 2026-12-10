@@ -186,7 +186,10 @@ def test_hold(play):
 
 
 def test_hold_reset_in_new_round(play):
-    screen = play([1, 1, 2, 2, 2, 5, 2, 3, 4, 5], roll() + hold(1, 2, 3, 4, 5) + choose("Full house") + roll())
+    screen = play(
+        [1, 1, 2, 2, 2, 5, 2, 3, 4, 5],
+        roll() + hold(1, 2, 3, 4, 5) + choose("Full house") + roll()
+    )
     assert screen.dice == [5, 2, 3, 4, 5]
     assert screen.held == [False, False, False, False, False]
 
@@ -257,7 +260,8 @@ def test_bug_bonus_is_granted_if_greater_than_63(play):
     assert screen.scores["Total"] == str(63 + 15)
 
 
-# TODO: The game currently has a bug where it chooses the lowest scoring pair when you have two pairs.
+# TODO: The game currently has a bug where it
+# chooses the lowest scoring pair when you have two pairs.
 def test_bug_a_roll_scored_as_pair_and_choose_lowest(play):
     screen = play([1, 1, 2, 2, 5], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "2"
