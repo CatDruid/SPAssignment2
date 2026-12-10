@@ -8,9 +8,9 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| Dag Sandström | *scoring, game or app* [not decided yet] |
-| David Charlier |[not decided yet] |
-| Alessandro Pretti Marin | [not decided yet]|
+| Dag Sandström | game |
+| David Charlier | scoring |
+| Alessandro Pretti Marin | app |
 
 ## What we found
 
