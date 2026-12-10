@@ -1,9 +1,5 @@
 """Yatzy in the terminal."""
 
-import random
-
-from game.py import Game
-
 from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -11,6 +7,7 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
+from .game import Game
 
 # pips for each side of the die, row by row
 faces = {
@@ -106,29 +103,19 @@ class YatzyApp(App):
         t.add_column("Category", key="cat", width=15)
         t.add_column("Score", key="score", width=5)
         t.add_column("Possible", key="possible", width=8)
-        for c in cats[:6]:
+        for c in Game.cats[:6]:
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Sum", style="bold"), "", "", key="Sum")
         t.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
-        for c in cats[6:]:
+        for c in Game.cats[6:]:
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Total", style="bold"), "", "", key="Total")
         t.focus()
         self.msg = "Press space to roll the dice."
         self.show()
 
-    
-
     def action_new_game(self):
         self.new_game()
-
-    
-
-    
-
-
-
-   
 
     def on_data_table_row_selected(self, event):
         self.action_score()
@@ -156,12 +143,12 @@ class YatzyApp(App):
         t = self.query_one(DataTable)
         u = 0
         tot = 0
-        for c in cats:
+        for c in Game.cats:
             if c in self.sc:
                 t.update_cell(c, "score", Text(str(self.sc[c]), style="bold"))
                 t.update_cell(c, "possible", "")
                 tot = tot + self.sc[c]
-                if c in cats[:6]:
+                if c in Game.cats[:6]:
                     u = u + self.sc[c]
             else:
                 t.update_cell(c, "score", "")
