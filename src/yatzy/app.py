@@ -125,20 +125,7 @@ class YatzyApp(App):
         self.show()
 
     def action_roll(self):
-        if self.game.r == 0:
-            self.game.msg = "No rolls left: choose a category and press enter."
-            self.show()
-            return
-        if self.game.turn > 15:
-            return
-        for i in range(5):
-            if not self.game.h[i]:
-                self.game.d[i] = random.randint(1, 6)
-        self.game.r = self.game.r - 1
-        if self.game.r == 0:
-            self.game.msg = "Choose a category and press enter."
-        else:
-            self.game.msg = "Hold dice with 1-5 and roll again, or score."
+        self.game.roll()
         self.show()
 
     def action_hold(self, i):
