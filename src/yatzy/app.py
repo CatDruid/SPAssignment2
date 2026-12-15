@@ -117,17 +117,12 @@ class YatzyApp(App):
         self.show()
 
     def new_game(self):
-        self.game.d = [0, 0, 0, 0, 0]
-        self.game.h = [False, False, False, False, False]
-        self.game.r = 3
-        self.game.sc = {}
-        self.game.turn = 1
-        self.game.msg = "A new game. Press space to roll the dice."
-        self.query_one(DataTable).move_cursor(row=0)
-        self.show()
+        self.game.new_game()
 
     def action_new_game(self):
         self.new_game()
+        self.query_one(DataTable).move_cursor(row=0)
+        self.show()
 
     def action_roll(self):
         if self.game.r == 0:
