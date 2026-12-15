@@ -1,0 +1,5 @@
+7-12/ we got familiarized with the yatzy game, looked through the entirety and categorised the smell. we also started splitting up the work and talked about how we should structure the entire project
+
+10-12/ We created out characterization tests and realized how much time it takes to actually find the bugs in the code. We started with phase 3 splitting up the project but noting more than getting familliar with the requirements.
+
+15-12/ We finished with phase 3 splitting up the project and made the desicion to put all of the magical numbers connected to the game of Yatzy(i.e how many turns there are / how much a yatzy pays) into its own file. This file will then be imported by scoring and game. It makes both files alot more readable because it turns self.turns = 15 into self.turns = rulebook.turns. It also make the code more modular cause changing values in the rules can drastically change the game. 
