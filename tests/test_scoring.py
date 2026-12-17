@@ -25,7 +25,7 @@ def test_scoring_for_upper_categorie_sum_the_correct_dice(category, roll, sum):
         [
             ([1, 1, 3, 4, 5], 2),
             ([3, 1, 3, 4, 5], 6),
-            ([1, 2, 3, 4, 5, 6], 0),
+            ([1, 2, 3, 4, 5], 0),
         ]
 )
 def test_one_pair_returns_sum_if_there_is_a_pair(dice, sum):
