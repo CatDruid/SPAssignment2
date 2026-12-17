@@ -54,3 +54,7 @@ def test_four_of_a_kind_returns_the_sum():
 
 def test_small_straight_returns_sum():
     assert calc("Small straight", [1, 2, 3, 4, 5]) == 15
+
+
+def test_small_straight_rejects_duplicate_numbers():
+    assert calc("Small straight", [1, 2, 3, 4, 4]) == 0
