@@ -42,3 +42,7 @@ def test_two_pairs_returns_sum_if_condition_met():
 
 def test_two_pairs_rejects_four_of_a_kind():
     assert calc("Two pairs", [2, 2, 3, 2, 2]) == 0
+
+
+def test_three_of_a_kind_returns_the_sum():
+    assert calc("Three of a kind", [5, 2, 1, 5, 5]) == 15
