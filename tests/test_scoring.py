@@ -48,5 +48,9 @@ def test_three_of_a_kind_returns_the_sum():
     assert calc("Three of a kind", [5, 2, 1, 5, 5]) == 15
 
 
-def four_of_a_kind_returns_the_sum():
+def test_four_of_a_kind_returns_the_sum():
     assert calc("Four of a kind", [4, 4, 4, 1, 4]) == 16
+
+
+def test_small_straight_returns_sum():
+    assert calc("Small straight", [1, 2, 3, 4, 5]) == 15
