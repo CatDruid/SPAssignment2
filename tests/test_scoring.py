@@ -31,6 +31,9 @@ def test_scoring_for_upper_categorie_sum_the_correct_dice(category, roll, sum):
 def test_one_pair_returns_sum_if_there_is_a_pair(dice, sum):
     assert calc("One pair", dice) == sum
 
+@pytest.mark.xfail(strict=True, reason="One pair uses the first pair, not the greatest")
+def test_one_pair_uses_the_greater_pair_of_two():
+    assert calc("One pair", [1, 2, 1, 3, 3]) == 6
 
 def test_two_pairs_returns_sum_if_condition_met():
     assert calc("Two pairs", [1, 1, 2, 2, 5]) == 6
