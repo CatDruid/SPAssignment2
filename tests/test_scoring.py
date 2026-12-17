@@ -1,7 +1,7 @@
 import pytest
 
-from yatzy.scoring import calc
 from yatzy.rulebook import rulebook
+from yatzy.scoring import calc
 
 
 @pytest.mark.parametrize(
