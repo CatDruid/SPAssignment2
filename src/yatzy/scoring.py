@@ -4,17 +4,17 @@ def calc(category, dice):  # noqa: C901
         for roll in dice:
             side_count[roll] = side_count[roll] + 1
         if category == "Ones":
-            return side_count[1] * 1
+            return ones_to_sixes(side_count, 1)
         elif category == "Twos":
-            return side_count[2] * 2
+            return ones_to_sixes(side_count, 2)
         elif category == "Threes":
-            return side_count[3] * 3
+            return ones_to_sixes(side_count, 3)
         elif category == "Fours":
-            return side_count[4] * 4
+            return ones_to_sixes(side_count, 4)
         elif category == "Fives":
-            return side_count[5] * 5
+            return ones_to_sixes(side_count, 5)
         elif category == "Sixes":
-            return side_count[6] * 6
+            return ones_to_sixes(side_count, 6)
         elif category == "One pair":
             for side in range(6, 0, -1):
                 if side_count[side] >= 2:
@@ -60,3 +60,7 @@ def calc(category, dice):  # noqa: C901
             if 5 in side_count:
                 return 50
             return 0
+
+
+def ones_to_sixes(side_count, side) -> int:
+    return side_count[side] * side
