@@ -62,3 +62,7 @@ def test_small_straight_rejects_duplicate_numbers():
 
 def test_large_straight_returns_sum():
     assert calc("Large straight", [2, 3, 4, 5, 6]) == 20
+
+
+def test_large_straight_rejects_other_layouts():
+    assert calc("Large straight", [3, 3, 4, 5, 6]) == 0
