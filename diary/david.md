@@ -10,3 +10,12 @@
     - stored metrics of coverage in before.txt
     - Noted everythin in report
     - created diary directory
+
+## Session 2 10.12.26
+- Wrote tests I think; gotta add later; Think I have locally at pc
+- also a bit of layer seperation
+
+
+## Session 3 15.12.26
+- We split `app.py` into three files like described using small commits; At first it seemed overwhelming but doing it in little steps helped a lot.
+- Also created a speperate file `rulebook.py` which holds global variables like number of turns or categories
