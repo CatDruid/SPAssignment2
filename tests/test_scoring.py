@@ -70,3 +70,9 @@ def test_large_straight_rejects_other_layouts():
 
 def test_full_house_returns_the_sum():
     assert calc("Full house", [2, 2, 3, 2, 3]) == 12
+
+
+@pytest.mark.xfail(strict=True, reason="Does not check for duplicates")
+def test_full_house_rejects_five_of_a_kind():
+    assert calc("Full house", [5, 5, 5, 5, 5]) == 0
+
