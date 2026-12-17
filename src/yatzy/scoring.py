@@ -16,7 +16,7 @@ def calc(c, d):  # noqa: C901
         elif c == "Sixes":
             return n[6] * 6
         elif c == "One pair":
-            for v in range(1, 7):
+            for v in range(6, 0, -1):
                 if n[v] >= 2:
                     return v * 2
             return 0
