@@ -66,3 +66,7 @@ def test_large_straight_returns_sum():
 
 def test_large_straight_rejects_other_layouts():
     assert calc("Large straight", [3, 3, 4, 5, 6]) == 0
+
+
+def test_full_house_returns_the_sum():
+    assert calc("Full house", [2, 2, 3, 2, 3]) == 12
