@@ -46,3 +46,7 @@ def test_two_pairs_rejects_four_of_a_kind():
 
 def test_three_of_a_kind_returns_the_sum():
     assert calc("Three of a kind", [5, 2, 1, 5, 5]) == 15
+
+
+def four_of_a_kind_returns_the_sum():
+    assert calc("Four of a kind", [4, 4, 4, 1, 4]) == 16
