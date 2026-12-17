@@ -25,8 +25,6 @@ def calc(c, d):  # noqa: C901
             for v in range(1, 7):
                 if n[v] >= 2:
                     p.append(v)
-                if n[v] >= 4:
-                    p.append(v)
             if len(p) >= 2:
                 return p[-1] * 2 + p[-2] * 2
             return 0

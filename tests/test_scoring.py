@@ -40,6 +40,5 @@ def test_two_pairs_returns_sum_if_condition_met():
     assert calc("Two pairs", [1, 1, 2, 2, 5]) == 6
 
 
-@pytest.mark.xfail(strict=True, reason="Doesn't check for duplicate pairs.")
 def test_two_pairs_rejects_four_of_a_kind():
     assert calc("Two pairs", [2, 2, 3, 2, 2]) == 0
