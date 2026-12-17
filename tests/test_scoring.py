@@ -20,3 +20,17 @@ def test_scoring_for_upper_categorie_sum_the_correct_dice(category, roll, sum):
     assert calc(category, dice) == sum
 
 
+@pytest.mark.parametrize(
+        ("dice", "sum"),
+        [
+            ([1, 1, 3, 4, 5], 2),
+            ([3, 1, 3, 4, 5], 6),
+            ([1, 2, 3, 4, 5, 6], 0),
+        ]
+)
+def test_one_pair_returns_sum_if_there_is_a_pair(dice, sum):
+    assert calc("One pair", dice) == sum
+
+
+def test_two_pairs_returns_sum_if_condition_met():
+    assert calc("Two pairs", [1, 1, 2, 2, 5]) == 6
