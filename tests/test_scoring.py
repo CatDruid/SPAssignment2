@@ -90,4 +90,4 @@ def test_chance_returns_the_sum():
         ]
 )
 def test_yatzy_only_accepts_five_of_a_kind(dice, expected_result):
-    assert calc("Yatzy", dice) == expected_result;
+    assert calc("Yatzy", dice) == expected_result
