@@ -77,6 +77,10 @@ def test_full_house_rejects_five_of_a_kind():
     assert calc("Full house", [5, 5, 5, 5, 5]) == 0
 
 
+def test_chance_returns_the_sum():
+    assert calc("Chance", [2, 3, 6, 4, 1]) == 16
+
+
 @pytest.mark.parametrize(
         ("dice", "expected_result"),
         [
