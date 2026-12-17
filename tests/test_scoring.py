@@ -1,6 +1,7 @@
 import pytest
 
 from yatzy.scoring import calc
+from yatzy.rulebook import rulebook
 
 
 @pytest.mark.parametrize(
@@ -75,3 +76,14 @@ def test_full_house_returns_the_sum():
 def test_full_house_rejects_five_of_a_kind():
     assert calc("Full house", [5, 5, 5, 5, 5]) == 0
 
+
+@pytest.mark.parametrize(
+        ("dice", "expected_result"),
+        [
+            ([5, 5, 5, 5, 5], rulebook["yatzy_score"]),
+            ([1, 1, 1, 1, 2], 0),
+            ([1, 1, 1, 1, 1], rulebook["yatzy_score"])
+        ]
+)
+def test_yatzy_only_accepts_five_of_a_kind(dice, expected_result):
+    assert calc("Yatzy", dice) == expected_result;
