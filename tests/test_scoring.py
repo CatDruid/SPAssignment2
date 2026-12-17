@@ -58,3 +58,7 @@ def test_small_straight_returns_sum():
 
 def test_small_straight_rejects_duplicate_numbers():
     assert calc("Small straight", [1, 2, 3, 4, 4]) == 0
+
+
+def test_large_straight_returns_sum():
+    assert calc("Large straight", [2, 3, 4, 5, 6]) == 20
