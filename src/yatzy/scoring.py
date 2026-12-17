@@ -1,58 +1,62 @@
-def calc(c, d):  # noqa: C901
+def calc(category, dice):  # noqa: C901
         # count the dice
-        n = [0, 0, 0, 0, 0, 0, 0]
-        for x in d:
-            n[x] = n[x] + 1
-        if c == "Ones":
-            return n[1] * 1
-        elif c == "Twos":
-            return n[2] * 2
-        elif c == "Threes":
-            return n[3] * 3
-        elif c == "Fours":
-            return n[4] * 4
-        elif c == "Fives":
-            return n[5] * 5
-        elif c == "Sixes":
-            return n[6] * 6
-        elif c == "One pair":
-            for v in range(6, 0, -1):
-                if n[v] >= 2:
-                    return v * 2
+        side_count = [0, 0, 0, 0, 0, 0, 0]
+        for roll in dice:
+            side_count[roll] = side_count[roll] + 1
+        if category == "Ones":
+            return side_count[1] * 1
+        elif category == "Twos":
+            return side_count[2] * 2
+        elif category == "Threes":
+            return side_count[3] * 3
+        elif category == "Fours":
+            return side_count[4] * 4
+        elif category == "Fives":
+            return side_count[5] * 5
+        elif category == "Sixes":
+            return side_count[6] * 6
+        elif category == "One pair":
+            for side in range(6, 0, -1):
+                if side_count[side] >= 2:
+                    return side * 2
             return 0
-        elif c == "Two pairs":
-            p = []
-            for v in range(1, 7):
-                if n[v] >= 2:
-                    p.append(v)
-            if len(p) >= 2:
-                return p[-1] * 2 + p[-2] * 2
+        elif category == "Two pairs":
+            pairs = []
+            for side in range(1, 7):
+                if side_count[side] >= 2:
+                    pairs.append(side)
+            if len(pairs) >= 2:
+                return pairs[-1] * 2 + pairs[-2] * 2
             return 0
-        elif c == "Three of a kind":
-            for v in range(6, 0, -1):
-                if n[v] >= 3:
-                    return v * 3
+        elif category == "Three of a kind":
+            for side in range(6, 0, -1):
+                if side_count[side] >= 3:
+                    return side * 3
             return 0
-        elif c == "Four of a kind":
-            for v in range(6, 0, -1):
-                if n[v] >= 4:
-                    return v * 4
+        elif category == "Four of a kind":
+            for side in range(6, 0, -1):
+                if side_count[side] >= 4:
+                    return side * 4
             return 0
-        elif c == "Small straight":
-            if n[1] == 1 and n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1:
+        elif category == "Small straight":
+            if (side_count[1] == 1 and side_count[2] == 1 and
+                side_count[3] == 1 and side_count[4] == 1 and
+                side_count[5] == 1):
                 return 15
             return 0
-        elif c == "Large straight":
-            if n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1 and n[6] == 1:
+        elif category == "Large straight":
+            if (side_count[2] == 1 and side_count[3] == 1 and
+                side_count[4] == 1 and side_count[5] == 1 and
+                side_count[6] == 1):
                 return 20
             return 0
-        elif c == "Full house":
-            if 3 in n and 2 in n:
-                return sum(d)
+        elif category == "Full house":
+            if 3 in side_count and 2 in side_count:
+                return sum(dice)
             return 0
-        elif c == "Chance":
-            return sum(d)
-        elif c == "Yatzy":
-            if 5 in n:
+        elif category == "Chance":
+            return sum(dice)
+        elif category == "Yatzy":
+            if 5 in side_count:
                 return 50
             return 0
