@@ -91,3 +91,7 @@ def test_chance_returns_the_sum():
 )
 def test_yatzy_only_accepts_five_of_a_kind(dice, expected_result):
     assert calc("Yatzy", dice) == expected_result
+
+
+def test_calc_returns_none_for_invalid_category():
+    assert calc("Invalid category", [1, 2, 3, 4, 5]) is None
