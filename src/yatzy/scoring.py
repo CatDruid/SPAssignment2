@@ -24,17 +24,9 @@ def calc(category, dice):  # noqa: C901
         elif category == "Four of a kind":
             return four_of_a_kind(side_count)
         elif category == "Small straight":
-            if (side_count[1] == 1 and side_count[2] == 1 and
-                side_count[3] == 1 and side_count[4] == 1 and
-                side_count[5] == 1):
-                return 15
-            return 0
+            return small_straight(side_count)
         elif category == "Large straight":
-            if (side_count[2] == 1 and side_count[3] == 1 and
-                side_count[4] == 1 and side_count[5] == 1 and
-                side_count[6] == 1):
-                return 20
-            return 0
+            return large_straight(side_count)
         elif category == "Full house":
             if 3 in side_count and 2 in side_count:
                 return sum(dice)
@@ -79,4 +71,20 @@ def four_of_a_kind(side_count) -> int:
     for side in range (6, 0, -1):
         if side_count[side] >= 4:
             return side * 4
+    return 0
+
+
+def small_straight(side_count) -> int:
+    if (side_count[1] == 1 and side_count[2] == 1 and
+        side_count[3] == 1 and side_count[4] == 1 and
+        side_count[5] == 1):
+        return 15
+    return 0
+
+
+def large_straight(side_count) -> int:
+    if (side_count[2] == 1 and side_count[3] == 1 and
+        side_count[4] == 1 and side_count[5] == 1 and
+        side_count[6] == 1):
+        return 20
     return 0
