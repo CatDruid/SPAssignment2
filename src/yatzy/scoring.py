@@ -16,18 +16,9 @@ def calc(category, dice):  # noqa: C901
         elif category == "Sixes":
             return ones_to_sixes(side_count, 6)
         elif category == "One pair":
-            for side in range(6, 0, -1):
-                if side_count[side] >= 2:
-                    return side * 2
-            return 0
+            return one_pair(side_count)
         elif category == "Two pairs":
-            pairs = []
-            for side in range(1, 7):
-                if side_count[side] >= 2:
-                    pairs.append(side)
-            if len(pairs) >= 2:
-                return pairs[-1] * 2 + pairs[-2] * 2
-            return 0
+            return two_pairs(side_count)
         elif category == "Three of a kind":
             for side in range(6, 0, -1):
                 if side_count[side] >= 3:
@@ -64,3 +55,21 @@ def calc(category, dice):  # noqa: C901
 
 def ones_to_sixes(side_count, side) -> int:
     return side_count[side] * side
+
+
+def one_pair(side_count) -> int:
+    for side in range (6, 0, -1):
+        if side_count[side] >= 2:
+            return side * 2
+    return 0
+
+
+def two_pairs(side_count) -> int:
+    pairs = []
+    for side in range(6, 0, -1):
+        if side_count[side] >= 2:
+            pairs.append(side)
+    if len(pairs) >= 2:
+        return pairs[-1] * 2 + pairs[-2] * 2
+    return 0
+
