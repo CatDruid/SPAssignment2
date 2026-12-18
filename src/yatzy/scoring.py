@@ -1,7 +1,7 @@
 from functools import partial
 
 
-def calc(category, dice):  # noqa: C901
+def calc(category, dice):
         # count the dice
         side_count = [0, 0, 0, 0, 0, 0, 0]
         for roll in dice:
