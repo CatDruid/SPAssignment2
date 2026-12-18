@@ -20,15 +20,9 @@ def calc(category, dice):  # noqa: C901
         elif category == "Two pairs":
             return two_pairs(side_count)
         elif category == "Three of a kind":
-            for side in range(6, 0, -1):
-                if side_count[side] >= 3:
-                    return side * 3
-            return 0
+            return three_of_a_kind(side_count)
         elif category == "Four of a kind":
-            for side in range(6, 0, -1):
-                if side_count[side] >= 4:
-                    return side * 4
-            return 0
+            return four_of_a_kind(side_count)
         elif category == "Small straight":
             if (side_count[1] == 1 and side_count[2] == 1 and
                 side_count[3] == 1 and side_count[4] == 1 and
@@ -73,3 +67,16 @@ def two_pairs(side_count) -> int:
         return pairs[-1] * 2 + pairs[-2] * 2
     return 0
 
+
+def three_of_a_kind(side_count) -> int:
+    for side in range(6, 0, -1):
+        if side_count[side] >= 3:
+            return side * 3
+    return 0
+
+
+def four_of_a_kind(side_count) -> int:
+    for side in range (6, 0, -1):
+        if side_count[side] >= 4:
+            return side * 4
+    return 0
