@@ -28,15 +28,12 @@ def calc(category, dice):  # noqa: C901
         elif category == "Large straight":
             return large_straight(side_count)
         elif category == "Full house":
-            if 3 in side_count and 2 in side_count:
-                return sum(dice)
-            return 0
+            return full_house(side_count)
         elif category == "Chance":
             return sum(dice)
         elif category == "Yatzy":
-            if 5 in side_count:
-                return 50
-            return 0
+            return yatzy(side_count)
+
 
 
 def ones_to_sixes(side_count, side) -> int:
@@ -87,4 +84,16 @@ def large_straight(side_count) -> int:
         side_count[4] == 1 and side_count[5] == 1 and
         side_count[6] == 1):
         return 20
+    return 0
+
+
+def full_house(side_count) -> int:
+    if 3 in side_count and 2 in side_count:
+        return sum((side * n for side, n in enumerate(side_count)))
+    return 0
+
+
+def yatzy(side_count) -> int:
+    if 5 in side_count:
+        return 50
     return 0
