@@ -16,9 +16,10 @@ def ones_to_sixes(side_count, side) -> int:
 
 
 def one_pair(side_count) -> int:
-    for side in range (6, 0, -1):
-        if side_count[side] >= 2:
-            return side * 2
+    matching_sides = sides_with_at_least(side_count, 2)
+    side = next(matching_sides, None)
+    if side is not None:
+        return side * 2
     return 0
 
 
@@ -74,9 +75,16 @@ def yatzy(side_count) -> int:
     return 0
 
 
+# Helper functions
+
 def sum_from_side_count(side_count) -> int:
     return sum((side * n for side, n in enumerate(side_count)))
 
+
+def sides_with_at_least(side_count, min):
+    for side in range(6, 0, -1):
+        if side_count[side] >= min:
+            yield side
 
 CATEGORIES = {
     "Ones": partial(ones_to_sixes, side=1),
