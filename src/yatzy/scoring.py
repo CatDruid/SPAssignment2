@@ -21,11 +21,7 @@ def ones_to_sixes(side_count, side) -> int:
 
 
 def one_pair(side_count) -> int:
-    matching_sides = sides_with_at_least(side_count, 2)
-    side = next(matching_sides, None)
-    if side is not None:
-        return side * 2
-    return 0
+    return score_n_of_a_kind(side_count, 2)
 
 
 def two_pairs(side_count) -> int:
@@ -36,19 +32,11 @@ def two_pairs(side_count) -> int:
 
 
 def three_of_a_kind(side_count) -> int:
-    matching_sides = sides_with_at_least(side_count, 3)
-    side = next(matching_sides, None)
-    if side is not None:
-        return side * 3
-    return 0
+    return score_n_of_a_kind(side_count, 3)
 
 
 def four_of_a_kind(side_count) -> int:
-    matching_sides = sides_with_at_least(side_count, 4)
-    side = next(matching_sides, None)
-    if side is not None:
-        return side * 4
-    return 0
+    return score_n_of_a_kind(side_count, 4)
 
 
 def small_straight(side_count) -> int:
@@ -81,6 +69,17 @@ def sides_with_at_least(side_count, minimum_count):
     for side in range(DIE_SIDES, 0, -1):
         if side_count[side] >= minimum_count:
             yield side
+
+
+def score_n_of_a_kind(side_count, number_of_a_kind) -> int:
+    matching_sides = sides_with_at_least(side_count, number_of_a_kind)
+    side = next(matching_sides, None)
+
+    if side is not None:
+        return side * number_of_a_kind
+
+    return 0
+
 
 
 def straight_score(side_count, start_side, end_side) -> int:
