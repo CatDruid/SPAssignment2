@@ -12,7 +12,7 @@ def calc(category, dice):
         for roll in dice:
             side_count[roll] = side_count[roll] + 1
 
-        calculate_score = CATEGORIES.get(category, lambda side_count: None)
+        calculate_score = CATEGORIES.get(category, fallback_score)
         return calculate_score(side_count)
 
 
@@ -88,6 +88,10 @@ def straight_score(side_count, start_side, end_side) -> int:
     if all(side_count[side] == 1 for side in sides):
         return sum(sides)
     return 0
+
+
+def fallback_score(_side_count) -> int:
+    return None
 
 CATEGORIES = {
     "Ones": partial(ones_to_sixes, side=1),
