@@ -1,9 +1,15 @@
 from functools import partial
 
+from yatzy.rulebook import rulebook
+
+YATZY_SCORE = rulebook["yatzy_score"]
+AMOUNT_OF_DICE = rulebook["amount_of_dice"]
+DIE_SIDES = rulebook["die_sides"]
+
 
 def calc(category, dice):
         # count the dice
-        side_count = [0, 0, 0, 0, 0, 0, 0]
+        side_count = [0 for _ in range(DIE_SIDES + 1)]
         for roll in dice:
             side_count[roll] = side_count[roll] + 1
 
@@ -62,7 +68,7 @@ def full_house(side_count) -> int:
 
 def yatzy(side_count) -> int:
     if 5 in side_count:
-        return 50
+        return YATZY_SCORE
     return 0
 
 
@@ -73,7 +79,7 @@ def sum_from_side_count(side_count) -> int:
 
 
 def sides_with_at_least(side_count, min):
-    for side in range(6, 0, -1):
+    for side in range(AMOUNT_OF_DICE, 0, -1):
         if side_count[side] >= min:
             yield side
 
