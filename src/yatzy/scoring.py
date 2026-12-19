@@ -51,11 +51,7 @@ def small_straight(side_count) -> int:
 
 
 def large_straight(side_count) -> int:
-    if (side_count[2] == 1 and side_count[3] == 1 and
-        side_count[4] == 1 and side_count[5] == 1 and
-        side_count[6] == 1):
-        return 20
-    return 0
+    return straight_score(side_count, 2, 6)
 
 
 def full_house(side_count) -> int:
