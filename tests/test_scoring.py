@@ -1,7 +1,7 @@
 import pytest
 
 from yatzy.rulebook import rulebook
-from yatzy.scoring import calc
+from yatzy.scoring import CATEGORIES, calc
 
 
 @pytest.mark.parametrize(
@@ -95,3 +95,7 @@ def test_yatzy_only_accepts_five_of_a_kind(dice, expected_result):
 
 def test_calc_returns_none_for_invalid_category():
     assert calc("Invalid category", [1, 2, 3, 4, 5]) is None
+
+
+def test_categories_match_rulebook():
+    assert set(rulebook["categories"]) == set(CATEGORIES.keys())
