@@ -77,14 +77,14 @@ def sum_from_side_count(side_count) -> int:
     return sum((side * n for side, n in enumerate(side_count)))
 
 
-def sides_with_at_least(side_count, min):
+def sides_with_at_least(side_count, minimum_ount):
     for side in range(DIE_SIDES, 0, -1):
-        if side_count[side] >= min:
+        if side_count[side] >= minimum_ount:
             yield side
 
 
-def straight_score(side_count, min, max) -> int:
-    sides = range(min, max + 1)
+def straight_score(side_count, start_side, end_side) -> int:
+    sides = range(start_side, end_side + 1)
     if all(side_count[side] == 1 for side in sides):
         return sum(sides)
     return 0
