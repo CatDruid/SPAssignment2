@@ -31,9 +31,10 @@ def two_pairs(side_count) -> int:
 
 
 def three_of_a_kind(side_count) -> int:
-    for side in range(6, 0, -1):
-        if side_count[side] >= 3:
-            return side * 3
+    matching_sides = sides_with_at_least(side_count, 3)
+    side = next(matching_sides, None)
+    if side is not None:
+        return side * 3
     return 0
 
 
