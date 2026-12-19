@@ -78,7 +78,7 @@ def sum_from_side_count(side_count) -> int:
 
 
 def sides_with_at_least(side_count, min):
-    for side in range(AMOUNT_OF_DICE, 0, -1):
+    for side in range(DIE_SIDES, 0, -1):
         if side_count[side] >= min:
             yield side
 
