@@ -47,11 +47,7 @@ def four_of_a_kind(side_count) -> int:
 
 
 def small_straight(side_count) -> int:
-    if (side_count[1] == 1 and side_count[2] == 1 and
-        side_count[3] == 1 and side_count[4] == 1 and
-        side_count[5] == 1):
-        return 15
-    return 0
+    return straight_score(side_count, 1, 5)
 
 
 def large_straight(side_count) -> int:
@@ -84,6 +80,13 @@ def sides_with_at_least(side_count, min):
     for side in range(6, 0, -1):
         if side_count[side] >= min:
             yield side
+
+
+def straight_score(side_count, min, max) -> int:
+    sides = range(min, max + 1)
+    if all(side_count[side] == 1 for side in sides):
+        return sum(sides)
+    return 0
 
 CATEGORIES = {
     "Ones": partial(ones_to_sixes, side=1),
