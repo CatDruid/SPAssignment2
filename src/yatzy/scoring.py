@@ -24,10 +24,7 @@ def one_pair(side_count) -> int:
 
 
 def two_pairs(side_count) -> int:
-    pairs = []
-    for side in range(6, 0, -1):
-        if side_count[side] >= 2:
-            pairs.append(side)
+    pairs = list(sides_with_at_least(side_count, 2))
     if len(pairs) >= 2:
         return pairs[-1] * 2 + pairs[-2] * 2
     return 0
