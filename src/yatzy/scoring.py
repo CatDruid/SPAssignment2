@@ -8,7 +8,6 @@ DIE_SIDES = rulebook["die_sides"]
 
 
 def calc(category, dice):
-        # count the dice
         side_count = [0 for _ in range(DIE_SIDES + 1)]
         for roll in dice:
             side_count[roll] = side_count[roll] + 1
