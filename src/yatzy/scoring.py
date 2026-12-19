@@ -31,7 +31,7 @@ def one_pair(side_count) -> int:
 def two_pairs(side_count) -> int:
     pairs = list(sides_with_at_least(side_count, 2))
     if len(pairs) >= 2:
-        return pairs[-1] * 2 + pairs[-2] * 2
+        return pairs[0] * 2 + pairs[1] * 2
     return 0
 
 
