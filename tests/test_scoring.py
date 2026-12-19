@@ -102,3 +102,7 @@ def test_calc_returns_none_for_invalid_category():
 
 def test_categories_match_rulebook():
     assert set(rulebook["categories"]) == set(CATEGORIES.keys())
+
+
+def test_not_found_category_returns_none():
+    assert calc("Not a category", [1, 2, 3, 4, 5]) is None
