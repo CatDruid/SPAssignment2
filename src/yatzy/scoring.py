@@ -49,7 +49,7 @@ def large_straight(side_count) -> int:
 
 def full_house(side_count) -> int:
     if 3 in side_count and 2 in side_count:
-        return sum((side * n for side, n in enumerate(side_count)))
+        return sum_from_side_count(side_count)
     return 0
 
 
@@ -81,7 +81,6 @@ def score_n_of_a_kind(side_count, number_of_a_kind) -> int:
     return 0
 
 
-
 def straight_score(side_count, start_side, end_side) -> int:
     sides = range(start_side, end_side + 1)
     if all(side_count[side] == 1 for side in sides):
@@ -91,6 +90,7 @@ def straight_score(side_count, start_side, end_side) -> int:
 
 def fallback_score(_side_count) -> None:
     return None
+
 
 CATEGORIES = {
     "Ones": partial(ones_to_sixes, side=1),
