@@ -36,12 +36,20 @@ def test_one_pair_returns_sum_if_there_is_a_pair(dice, sum):
     assert calc("One pair", dice) == sum
 
 
+def test_one_pair_accepts_three_of_a_kind():
+    assert calc("One pair", [1, 1, 1, 3, 4]) == 2
+
+
 def test_one_pair_uses_the_greater_pair_of_two():
     assert calc("One pair", [1, 2, 1, 3, 3]) == 6
 
 
 def test_two_pairs_returns_sum_if_condition_met():
     assert calc("Two pairs", [1, 1, 2, 2, 5]) == 6
+
+
+def test_two_pairs_scores_for_three_of_a_kind_and_a_pair():
+    assert calc("Two pairs", [1, 1, 2, 2, 2]) == 6
 
 
 def test_two_pairs_rejects_four_of_a_kind():
@@ -96,13 +104,21 @@ def test_yatzy_only_accepts_five_of_a_kind(dice, expected_result):
     assert calc("Yatzy", dice) == expected_result
 
 
+@pytest.mark.parametrize(
+        ("category", "expected_result"),
+        [
+            ("One pair", 12),
+            ("Three of a kind", 18),
+            ("Four of a kind", 24)
+        ]
+)
+def test_five_of_a_kind_scores_for_n_of_a_kind(category, expected_result):
+    assert calc(category, [6, 6, 6, 6, 6]) == expected_result
+
+
 def test_calc_returns_none_for_invalid_category():
     assert calc("Invalid category", [1, 2, 3, 4, 5]) is None
 
 
 def test_categories_match_rulebook():
     assert set(rulebook["categories"]) == set(CATEGORIES.keys())
-
-
-def test_not_found_category_returns_none():
-    assert calc("Not a category", [1, 2, 3, 4, 5]) is None
